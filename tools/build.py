@@ -299,9 +299,9 @@ for fn, title, desc, body, cur in PAGES:
 
 open(out + '/404.html', 'w').write(page('404.html', 'Page not found | Saratoga Premier Heating & Cooling', 'This page could not be found.',
     [head_sec('Page not found', 'We couldn&#39;t find that page', 'Try the home page, or call us at %s.' % PHONE)], None)
-    .replace('assets/', '/assets/').replace('href="index.html"', 'href="/"'))
+    )
 open(out + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % DOMAIN)
-open(out + '/CNAME', 'w').write('hvac.saratogapremierbuilders.com\n')
+# Custom domain: add a CNAME file (hvac.saratogapremierbuilders.com) once its DNS record is in place.
 open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (DOMAIN, '' if f == 'index.html' else f) for f, *_ in PAGES) + '</urlset>\n')
 open(out + '/README.md', 'w').write('''# Saratoga Premier Heating & Cooling website
 
