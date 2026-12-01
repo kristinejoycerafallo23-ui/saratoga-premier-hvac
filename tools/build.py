@@ -1,0 +1,314 @@
+"""Build the Saratoga Premier Heating & Cooling static site from the approved mockup.
+Usage: python3 -I build.py <mockup.html> <logo_dir> <out_dir>
+"""
+import re, sys, os, shutil, json
+
+src, logo_dir, out = sys.argv[1:4]
+s = open(src).read()
+os.makedirs(out + '/assets', exist_ok=True)
+
+PHONE = '518-633-3308'
+TEL = '+15186333308'
+EMAIL = 'sales@saratogapremierbuilders.com'
+DOMAIN = 'https://hvac.saratogapremierbuilders.com/'
+
+# ---------- CSS ----------
+css = re.search(r'<style>\n(.*?)</style>', s, re.S).group(1)
+# light-only site: drop the dark-theme blocks
+css = re.sub(r'@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="light"\]\)\{.*?\}\}\n', '', css, flags=re.S)
+css = re.sub(r':root\[data-theme="dark"\]\{.*?\}\n', '', css, flags=re.S)
+css = re.sub(r'@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="light"\]\) [^\n]*\n', '', css)
+css = re.sub(r':root\[data-theme="dark"\] [^\n]*\n', '', css)
+css = css.replace('--gold:#e8b321', '--gold:#e8a90c').replace('accent-color:#e8b321', 'accent-color:#e8a90c').replace('stroke="#e8b321"', 'stroke="#e8a90c"')
+css = css.replace('body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}\n', '')
+css += '''
+.brand img{display:block;height:40px;width:auto}
+.brand .icon{display:none}
+@media (max-width:560px){.brand .full{display:none}.brand .icon{display:block;height:44px}}
+.page-head{padding-block:clamp(40px,6vw,72px) 8px}
+.page-head h1{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.page-head .lead{margin-top:14px}
+.cta-band{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact-list{display:grid;gap:18px;margin-top:28px}
+.contact-list div{display:grid;gap:2px}
+.contact-list span{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact-list a,.contact-list p{font:500 1.15rem var(--display);text-decoration:none}
+.notice{background:var(--copper-soft);border-radius:8px;padding:18px 20px;color:var(--ink)}
+.calendly-inline-widget{min-width:280px;height:720px}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+footer .wrap.legal{display:block}
+div.act::after{content:none}
+'''
+open(out + '/assets/styles.css', 'w').write(css)
+
+# ---------- JS ----------
+js = re.search(r'<script>\n\(function\(\)\{\n(.*?)\}\)\(\);\n</script>', s, re.S).group(1)
+season, rest = js.split('  // savings', 1)
+savings, rest = rest.split('  // booking mock', 1)
+site_js = '''/* Saratoga Premier Heating & Cooling */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Season switch on the ground-loop drawing
+  var earth = $('earth');
+  if (earth) {
+    var w = $('bWinter'), s = $('bSummer');
+    var season = function(x){
+      earth.dataset.season = x; w.setAttribute('aria-pressed', x === 'winter'); s.setAttribute('aria-pressed', x === 'summer');
+      $('tOut').textContent = x === 'winter' ? '\\u22128\\u00b0F' : '91\\u00b0F';
+      $('tIn').textContent = x === 'winter' ? '70\\u00b0F' : '72\\u00b0F';
+      $('seasonText').innerHTML = x === 'winter' ? 'Winter: the loop pulls heat <b>up</b> from the ground.' : 'Summer: the loop sends heat <b>down</b> into the ground.';
+    };
+    w.onclick = function(){ season('winter'); }; s.onclick = function(){ season('summer'); };
+  }
+
+  // Savings estimator
+  if ($('fuel')) {
+''' + savings.split('\n', 1)[1] + '''  }
+
+  // Pay my bill: sends the customer to the payment provider once its link is set in config.js
+  var pay = $('pay');
+  if (pay) {
+    pay.addEventListener('submit', function(e){
+      e.preventDefault();
+      var url = (window.SP_CONFIG || {}).paymentUrl;
+      if (url) { window.location.href = url; }
+    });
+  }
+
+  // Booking: Calendly inline embed once its link is set in config.js
+  var cal = $('calendly');
+  if (cal) {
+    var curl = (window.SP_CONFIG || {}).calendlyUrl;
+    if (curl) {
+      cal.innerHTML = '<div class="calendly-inline-widget" data-url="' + curl + '?hide_gdpr_banner=1&primary_color=8b6f47"></div>';
+      var sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; document.body.appendChild(sc);
+      var n = $('bookNotice'); if (n) n.hidden = true;
+    }
+  }
+  var payBox = $('payReady');
+  if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; var pn = $('payNotice'); if (pn) pn.hidden = true; }
+})();
+'''
+open(out + '/assets/site.js', 'w').write(site_js)
+open(out + '/assets/config.js', 'w').write('''/* Fill these in to switch on online booking and payments. */
+window.SP_CONFIG = {
+  calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
+  paymentUrl: ""     // the secure payment page link from your payment provider
+};
+''')
+
+# ---------- logos ----------
+for f in ['logo-horizontal-light.svg', 'logo-horizontal-dark.svg', 'icon-light.svg', 'favicon.svg', 'favicon.ico',
+          'favicon-32.png', 'favicon-16.png', 'apple-touch-icon-180.png', 'app-icon-512.png']:
+    shutil.copy(os.path.join(logo_dir, f), out + '/assets/' + f)
+
+# ---------- sections ----------
+sec = {}
+for x in re.findall(r'(  <section .*?\n  </section>)', s, re.S):
+    m = re.search(r'id="([^"]+)"', x.split('>', 1)[0])
+    sec[m.group(1) if m else 'process'] = x
+
+LINKS = [('#top', 'index.html'), ('#geothermal', 'geothermal.html'), ('#how', 'geothermal.html#how'),
+         ('#savings', 'geothermal.html#savings'), ('#services', 'services.html'), ('#plans', 'care-plans.html'),
+         ('#customers', 'care-plans.html#customers'), ('#areas', 'contact.html'), ('#book', 'book.html'), ('#pay', 'pay.html')]
+def relink(h):
+    for a, b in LINKS:
+        h = h.replace('href="%s"' % a, 'href="%s"' % b)
+    return h
+
+hero = sec['geothermal'].replace('id="geothermal"', 'id="top"')
+hero = hero.replace('<p class="hero-note">', '<p class="hero-note">Call <a href="tel:%s">%s</a>. ' % (TEL, PHONE), 1)
+faq = sec['areas']
+cta = '''  <section class="section band">
+    <div class="wrap">
+      <p class="eyebrow">Get started</p>
+      <h2 style="margin-top:12px">Book a free geothermal assessment</h2>
+      <p class="lead" style="margin-top:12px">We visit your home, look at your current heating costs and your yard, and give you a written estimate with available incentives.</p>
+      <div class="cta-band">
+        <a class="btn btn-heat" href="#book">Book online</a>
+        <a class="btn btn-line" href="tel:%s">Call %s</a>
+      </div>
+    </div>
+  </section>''' % (TEL, PHONE)
+
+def head_sec(eyebrow, h1, lead):
+    return '''  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">%s</p>
+      <h1 style="margin-top:12px">%s</h1>
+      <p class="lead">%s</p>
+    </div>
+  </section>''' % (eyebrow, h1, lead)
+
+book_types = re.search(r'(<div class="types" id="types">.*?</div>)', sec['book'], re.S).group(1)
+book_types = re.sub(r'<button type="button" aria-pressed="(true|false)">(.*?)</button>', r'<div class="act" style="cursor:default">\2</div>', book_types)
+book_types = book_types.replace('<small>', '<span>').replace('</small>', '</span>').replace('class="types" id="types"', 'class="acts"')
+book_main = head_sec('Book service', 'Book an appointment', 'Pick a time that works for you. You get a confirmation and a reminder by email.') + '''
+  <section class="section" style="padding-top:28px">
+    <div class="wrap bp" style="margin-top:0">
+      <div class="panel">
+        <div id="calendly"></div>
+        <p class="notice" id="bookNotice">Online booking opens soon. To book now, call <a href="tel:%s"><b>%s</b></a> or email <a href="mailto:%s">%s</a>.</p>
+      </div>
+      <div class="panel">
+        <p style="font-weight:700">What you can book</p>
+        %s
+      </div>
+    </div>
+  </section>''' % (TEL, PHONE, EMAIL, EMAIL, book_types)
+
+pay_form = re.search(r'(<form class="panel pay" id="pay" novalidate>.*?</form>)', sec['book'], re.S).group(1)
+pay_form = pay_form.replace('<p style="font-weight:700;font-size:1.15rem">Pay my bill</p>\n', '')
+pay_form = re.sub(r'<p class="status" id="payStatus".*?</p>\n', '', pay_form, flags=re.S)
+pay_form = pay_form.replace('<form class="panel pay" id="pay" novalidate>', '<form class="panel pay" id="pay" novalidate>\n          <p class="notice" id="payNotice">Online payments open soon. To pay an invoice now, call <a href="tel:%s"><b>%s</b></a>.</p>\n          <div id="payReady" class="stack" hidden>' % (TEL, PHONE))
+pay_form = pay_form.replace('</form>', '</div>\n        </form>')
+pay_main = head_sec('Pay my bill', 'Pay an invoice', 'Pay by card or bank transfer through our secure payment provider.') + '''
+  <section class="section" style="padding-top:28px">
+    <div class="wrap" style="max-width:640px">
+        %s
+    </div>
+  </section>''' % pay_form
+
+contact_main = head_sec('Contact', 'Contact Saratoga Premier Heating &amp; Cooling', 'Geothermal and HVAC service for Saratoga County and the New York Capital Region.') + '''
+  <section class="section" style="padding-top:12px">
+    <div class="wrap split">
+      <div class="contact-list">
+        <div><span>Phone</span><a href="tel:%s">%s</a></div>
+        <div><span>Email</span><a href="mailto:%s">%s</a></div>
+        <div><span>Address</span><p>3031 State Route 40<br>Greenwich, NY 12834</p></div>
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Book service online</h2>
+        <p class="lead">Schedule a free geothermal assessment, a tune-up or a repair visit.</p>
+        <div class="cta-band" style="margin-top:8px"><a class="btn btn-heat" href="#book">Book service</a><a class="btn btn-line" href="#pay">Pay my bill</a></div>
+      </div>
+    </div>
+  </section>''' % (TEL, PHONE, EMAIL, EMAIL)
+
+PAGES = [
+  ('index.html', 'Saratoga Premier Heating & Cooling | Geothermal Heating & Cooling, Saratoga County NY',
+   'Geothermal heat pump installation, service and maintenance in Saratoga County and the New York Capital Region. Book online or call 518-633-3308.',
+   [hero, sec['how'], sec['savings'], sec['services'], sec['process'], sec['plans'], sec['customers'], faq, cta], None),
+  ('geothermal.html', 'Geothermal Heat Pumps in Saratoga County NY | Saratoga Premier',
+   'How geothermal heating and cooling works, what it could save you, New York incentives, and our installation process. Free assessments in Saratoga County.',
+   [hero.replace('<h1 ', '<h1 ').replace('id="top"', 'id="geothermal"'), sec['how'], sec['savings'], sec['process'], faq, cta], 'geothermal.html'),
+  ('services.html', 'Geothermal & HVAC Services | Saratoga Premier Heating & Cooling',
+   'Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades in Saratoga County and the New York Capital Region.',
+   [head_sec('Services', 'Geothermal and HVAC services', 'Installation, repairs, maintenance and upgrades, with geothermal as our specialty.'),
+    sec['services'].replace('<p class="eyebrow">Services</p>\n      <h2 style="margin-top:12px">Geothermal first. Full HVAC service, too.</h2>', '').replace('class="svc"', 'class="svc" style="margin-top:0"'),
+    cta], 'services.html'),
+  ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
+   'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
+   [sec['plans'].replace('style="padding-top:0"', ''), sec['customers'], cta], 'care-plans.html'),
+  ('book.html', 'Book Service Online | Saratoga Premier Heating & Cooling',
+   'Book a free geothermal assessment, a tune-up or a repair visit online.', [book_main], 'book.html'),
+  ('pay.html', 'Pay My Bill | Saratoga Premier Heating & Cooling',
+   'Pay your Saratoga Premier Heating & Cooling invoice online.', [pay_main], 'pay.html'),
+  ('contact.html', 'Contact Us | Saratoga Premier Heating & Cooling',
+   'Call 518-633-3308 or email sales@saratogapremierbuilders.com. 3031 State Route 40, Greenwich, NY 12834.', [contact_main], 'contact.html'),
+]
+
+ld = {"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Saratoga Premier Heating and Cooling",
+      "telephone": "+1-518-633-3308", "email": EMAIL, "logo": DOMAIN + "assets/app-icon-512.png", "url": DOMAIN,
+      "address": {"@type": "PostalAddress", "streetAddress": "3031 State Route 40", "addressLocality": "Greenwich", "addressRegion": "NY", "postalCode": "12834", "addressCountry": "US"},
+      "areaServed": ["Saratoga County, NY", "New York Capital Region"],
+      "parentOrganization": {"@type": "Organization", "name": "Saratoga Premier Builders", "url": "https://saratogapremierbuilders.com/"},
+      "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geothermal heat pump installation and service"}}}
+faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+    for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', faq)]}
+
+NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-plans.html', 'Care plans'), ('contact.html', 'Contact'), ('pay.html', 'Pay my bill')]
+
+def page(fn, title, desc, body, cur):
+    nav = '\n      '.join('<a%s href="%s"%s>%s</a>' % (' class="geo"' if h == 'geothermal.html' else '', h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
+    lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
+    if '<details>' in ''.join(body):
+        lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
+    main = relink('\n\n'.join(body))
+    return '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:type" content="website">
+<meta property="og:image" content="%sassets/app-icon-512.png">
+<link rel="canonical" href="%s">
+<meta name="theme-color" content="#032b4a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+%s
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Saratoga Premier Heating and Cooling home">
+      <img class="full" src="assets/logo-horizontal-light.svg" width="313" height="40" alt="Saratoga Premier Heating &amp; Cooling">
+      <img class="icon" src="assets/icon-light.svg" width="29" height="44" alt="Saratoga Premier Heating &amp; Cooling">
+    </a>
+    <nav class="nav" aria-label="Main">
+      %s
+    </nav>
+    <div class="top-cta">
+      <a class="phone" href="tel:%s" style="text-decoration:none">%s</a>
+      <a class="btn btn-heat" href="book.html">Book service</a>
+    </div>
+  </div>
+</header>
+
+<main>
+%s
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="stack" style="gap:14px">
+      <img src="assets/logo-horizontal-dark.svg" width="282" height="36" alt="Saratoga Premier Heating &amp; Cooling" style="max-width:100%%;height:auto">
+      <p>Geothermal heating and cooling for Saratoga County and the New York Capital Region.</p>
+      <p style="color:var(--band-ink)"><a href="tel:%s">%s</a><br><a href="mailto:%s">%s</a><br>3031 State Route 40, Greenwich, NY 12834</p>
+    </div>
+    <div><h4>Geothermal</h4><ul><li><a href="geothermal.html#how">How it works</a></li><li><a href="geothermal.html#savings">Savings &amp; incentives</a></li><li><a href="book.html">Free assessment</a></li><li><a href="geothermal.html#areas">FAQ</a></li></ul></div>
+    <div><h4>Customers</h4><ul><li><a href="book.html">Book service</a></li><li><a href="pay.html">Pay my bill</a></li><li><a href="care-plans.html">Premier Care plans</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap legal">&copy; 2026 Saratoga Premier Heating and Cooling. A sister company of <a href="https://saratogapremierbuilders.com/">Saratoga Premier Builders</a>.</div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
+  <a class="btn btn-heat" href="book.html">Book service</a>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
+''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)
+
+for fn, title, desc, body, cur in PAGES:
+    open(out + '/' + fn, 'w').write(page(fn, title, desc, body, cur))
+
+open(out + '/404.html', 'w').write(page('404.html', 'Page not found | Saratoga Premier Heating & Cooling', 'This page could not be found.',
+    [head_sec('Page not found', 'We couldn&#39;t find that page', 'Try the home page, or call us at %s.' % PHONE)], None)
+    .replace('assets/', '/assets/').replace('href="index.html"', 'href="/"'))
+open(out + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % DOMAIN)
+open(out + '/CNAME', 'w').write('hvac.saratogapremierbuilders.com\n')
+open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (DOMAIN, '' if f == 'index.html' else f) for f, *_ in PAGES) + '</urlset>\n')
+open(out + '/README.md', 'w').write('''# Saratoga Premier Heating & Cooling website
+
+Static site, hosted the same way as saratogapremierbuilders.com (GitHub Pages).
+
+- To switch on online booking, put the Calendly link in `assets/config.js` (`calendlyUrl`).
+- To switch on online payments, put the payment page link in `assets/config.js` (`paymentUrl`).
+- Domain: hvac.saratogapremierbuilders.com (see `CNAME`). DNS needs a CNAME record `hvac` pointing to the GitHub Pages host.
+''')
+print('built', sorted(os.listdir(out)))
