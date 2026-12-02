@@ -203,10 +203,34 @@ explore = '''  <section class="section" id="explore" style="padding-top:0">
       </div>
     </div>
   </section>'''
+
+# ---------- home page: engineering-drawing scroll story (source in tools/preview-src/c.*) ----------
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preview-src')
+HS = ['story','stage','sheet','steps','rail','step','first','k','tag','go','cold','heat','spec','more','end','grid','c','acts','hint','big','rise','sink','chev','slide']
+def hs_html(h):
+    def fix(m):
+        toks = [('hs-' + t if t in HS else t) for t in m.group(1).split()]
+        toks = [{'btn-bronze': 'btn-heat', 'btn-ghost': 'btn-line', 'rv': None}.get(t, t) for t in toks]
+        return 'class="%s"' % ' '.join(t for t in toks if t)
+    return re.sub(r'class="([^"]*)"', fix, h)
+def hs_sel(t):
+    for n in sorted(HS, key=len, reverse=True):
+        t = re.sub(r'\.%s(?![\w-])' % re.escape(n), '.hs-' + n, t)
+    return t
+hb = open(SRC + '/c.body').read()
+hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=6"></script>'
+hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
+hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
+HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
+           ".hs .btn-gold{background:var(--gold);color:var(--deep)}\n.hs-end .btn-line{color:#fff}\n.hs h1,.hs h2,.hs h3{font-weight:500}\n")
+open(out + '/assets/home.css', 'w').write('/* Home page scroll story */\n' + HS_HEAD + hc)
+open(out + '/assets/home.js', 'w').write(re.sub(r"'[^']*'", lambda m: hs_sel(m.group(0)), open(SRC + '/c.js').read()))
+
 PAGES = [
   ('index.html', 'Saratoga Premier Heating & Cooling | Geothermal Heating & Cooling, Saratoga County NY',
    'Geothermal heat pump installation, service and maintenance in Saratoga County and the New York Capital Region. Book online or call 518-633-3308.',
-   [hero, explore, sec['customers'], cta], None),
+   [home_main], None),
   ('geothermal.html', 'Geothermal Heat Pumps in Saratoga County NY | Saratoga Premier',
    'How geothermal heating and cooling works, what it could save you, New York incentives, and our installation process. Free assessments in Saratoga County.',
    [hero.replace('<h1 ', '<h1 ').replace('id="top"', 'id="geothermal"'), sec['how'], sec['savings'], sec['process'], faq, cta], 'geothermal.html'),
@@ -241,6 +265,8 @@ NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-
 def page(fn, title, desc, body, cur):
     nav = '\n      '.join('<a%s href="%s"%s>%s</a>' % (' class="geo"' if h == 'geothermal.html' else '', h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
+    if fn == 'index.html':
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=6">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = relink('\n\n'.join(body))
@@ -263,7 +289,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=5">
+<link rel="stylesheet" href="assets/styles.css?v=6">
 %s
 </head>
 <body>
@@ -304,8 +330,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
+<script src="assets/config.js?v=6"></script>
+<script src="assets/site.js?v=6"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)
