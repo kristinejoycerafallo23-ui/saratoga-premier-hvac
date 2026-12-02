@@ -66,6 +66,25 @@
       <g class="ink thin"><rect class="win" x="252" y="166" width="26" height="24"/><rect class="win" x="364" y="166" width="26" height="24"/><rect class="win" x="252" y="216" width="26" height="28"/><rect class="win" x="364" y="216" width="26" height="28"/><rect class="win" x="196" y="206" width="26" height="26"/><path d="M265 166V190M252 178H278M377 166V190M364 178H390M265 216V244M377 216V244M209 206V232"/></g>
       <g class="duct d-warm" stroke="#c8901a" stroke-width="2.2" fill="none"><path d="M320 270V200"/><path d="M320 236H284"/><path d="M320 236H356"/><path d="M320 200H280"/></g>
       <g class="duct d-cool" stroke="#3c7ab0" stroke-width="2.2" fill="none"><path d="M320 270V200"/><path d="M320 236H284"/><path d="M320 236H356"/><path d="M320 200H280"/></g>
+      <!-- bold arrows -->
+      <g class="big big-cold" stroke="#3c7ab0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g class="slide"><path d="M18 150H120M100 132L122 150L100 168"/></g>
+        <g class="slide" style="animation-delay:-.5s"><path d="M30 196H140M120 178L142 196L120 214"/></g>
+        <g class="slide" style="animation-delay:-1s"><path d="M18 242H120M100 224L122 242L100 260"/></g>
+      </g>
+      <g class="big big-cold" stroke="#3c7ab0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g class="slide r"><path d="M622 170H520M540 152L518 170L540 188"/></g>
+        <g class="slide r" style="animation-delay:-.7s"><path d="M622 226H520M540 208L518 226L540 244"/></g>
+      </g>
+      <g class="big big-up" fill="#e8b321" stroke="#032b4a" stroke-width="2" stroke-linejoin="round">
+        <path class="rise" d="M218 540V400H200L234 352L268 400H250V540Z"/>
+      </g>
+      <g class="big big-heat" fill="none" stroke="#e8b321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path class="chev" d="M300 140L321 122L342 140"/><path class="chev" style="animation-delay:-.6s" d="M300 140L321 122L342 140"/><path class="chev" style="animation-delay:-1.2s" d="M300 140L321 122L342 140"/>
+      </g>
+      <g class="big big-down" fill="#3c7ab0" stroke="#032b4a" stroke-width="2" stroke-linejoin="round">
+        <path class="sink" d="M218 352V492H200L234 540L268 492H250V352Z"/>
+      </g>
       <!-- callouts -->
       <g class="call" data-from="1" data-hot="1,6" id="cOut"><circle cx="470" cy="62" r="0"/><rect x="470" y="24" width="150" height="42"/><text class="lab" x="482" y="40">OUTDOOR AIR</text><text class="lab" x="482" y="58" id="tOut" style="font-size:15px">−8°F</text></g>
       <g class="call tIn" data-from="5" data-hot="5,6"><rect x="20" y="24" width="130" height="42"/><text class="lab" x="32" y="40">INSIDE</text><text class="lab" x="32" y="58" id="tIn" style="font-size:15px">70°F</text></g>
@@ -86,12 +105,12 @@
       <div class="acts"><a class="btn btn-bronze" href="../book.html">Get a free geothermal assessment</a><a class="btn btn-ghost" href="../geothermal.html#savings">See what you could save</a></div>
       <span class="hint">SCROLL TO SEE HOW IT WORKS</span>
     </div>
-    <div class="step" data-step="1"><span class="k">01 · JANUARY</span><h2>It's −8°F outside.</h2><p>A January cold snap in Saratoga. Your home still needs heat.</p><div class="tag"><span>OUTDOOR −8°F</span></div></div>
-    <div class="step" data-step="2"><span class="k">02 · UNDERGROUND</span><h2>Six feet down, it's 50°F.</h2><p>Below the frost line the ground stays near 50°F all year, no matter the air temperature.</p><div class="tag"><span>FROST LINE 4 FT</span><span>6 FT · 50°F</span></div></div>
-    <div class="step" data-step="3"><span class="k">03 · COLLECT</span><h2>The ground loop collects that heat.</h2><p>Water circulates through a sealed loop of pipe buried in your yard and picks up heat even on the coldest night.</p><div class="tag"><span>01 GROUND LOOP</span></div></div>
-    <div class="step" data-step="4"><span class="k">04 · CONCENTRATE</span><h2>The heat pump concentrates it.</h2><p>The heat pump in your basement raises that warmth to a comfortable 70°F. Every unit of electricity it uses moves three to five units of heat.</p><div class="tag"><span>02 HEAT PUMP</span></div></div>
-    <div class="step" data-step="5"><span class="k">05 · DELIVER</span><h2>Your ducts deliver it. 70°F inside.</h2><p>Warm air flows through your ducts in winter.</p><div class="tag"><span>03 DUCTWORK</span><span>INSIDE 70°F</span></div></div>
-    <div class="step" data-step="6"><span class="k">06 · JULY</span><h2>In summer, it runs in reverse.</h2><p>The system moves heat out of your home and into the cool ground.</p><div class="tag"><span>OUTDOOR 91°F</span><span>INSIDE 72°F</span></div></div>
+    <div class="step cold" data-step="1"><span class="k">01 · JANUARY</span><h2>It's −8°F outside.</h2><p>A January cold snap in Saratoga. Your home still needs heat.</p><div class="tag"><span>OUTDOOR −8°F</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
+    <div class="step heat" data-step="2"><span class="k">02 · UNDERGROUND</span><h2>Six feet down, it's 50°F.</h2><p>Below the frost line the ground stays near 50°F all year, no matter the air temperature.</p><div class="tag"><span>FROST LINE 4 FT</span><span>6 FT · 50°F</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
+    <div class="step heat" data-step="3"><span class="k">03 · COLLECT</span><h2>The ground loop collects that heat.</h2><p>Water circulates through a sealed loop of pipe buried in your yard and picks up heat even on the coldest night.</p><div class="tag"><span>01 GROUND LOOP</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
+    <div class="step heat" data-step="4"><span class="k">04 · CONCENTRATE</span><h2>The heat pump concentrates it.</h2><p>The heat pump in your basement raises that warmth to a comfortable 70°F. Every unit of electricity it uses moves three to five units of heat.</p><div class="tag"><span>02 HEAT PUMP</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
+    <div class="step heat" data-step="5"><span class="k">05 · DELIVER</span><h2>Your ducts deliver it. 70°F inside.</h2><p>Warm air flows through your ducts in winter.</p><div class="tag"><span>03 DUCTWORK</span><span>INSIDE 70°F</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
+    <div class="step cold" data-step="6"><span class="k">06 · JULY</span><h2>In summer, it runs in reverse.</h2><p>The system moves heat out of your home and into the cool ground.</p><div class="tag"><span>OUTDOOR 91°F</span><span>INSIDE 72°F</span></div><svg class="go" viewBox="0 0 220 60" aria-hidden="true"><path d="M6 30H200M176 8L204 30L176 52"/></svg></div>
   </div>
 </section>
 

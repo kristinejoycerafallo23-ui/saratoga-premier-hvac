@@ -96,3 +96,24 @@ body{background:var(--cream)}
 .end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
 .end h2{font-size:clamp(1.5rem,2.8vw,2.2rem)}.end p{color:#c9d3dc;margin-top:10px;max-width:46ch;font-size:.95rem}
 .end .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* bold arrows */
+.big{opacity:0;transition:opacity .6s}
+[data-s="1"] .big-cold,[data-s="3"] .big-up,[data-s="4"] .big-up,[data-s="5"] .big-heat,[data-s="6"] .big-down{opacity:1}
+.slide{animation:slide 1.6s cubic-bezier(.4,0,.2,1) infinite}
+.slide.r{animation-name:slideR}
+@keyframes slide{0%{transform:translateX(-30px);opacity:0}30%{opacity:1}80%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@keyframes slideR{0%{transform:translateX(30px);opacity:0}30%{opacity:1}80%{opacity:1}100%{transform:translateX(-26px);opacity:0}}
+.rise{animation:riseA 1.8s ease-in-out infinite}
+@keyframes riseA{0%,100%{transform:translateY(10px)}50%{transform:translateY(-10px)}}
+.sink{animation:sinkA 1.8s ease-in-out infinite}
+@keyframes sinkA{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+.chev{animation:chev 1.8s linear infinite;opacity:0}
+@keyframes chev{0%{transform:translateY(26px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.step .go{display:block;width:clamp(140px,16vw,220px);height:auto;margin-top:26px;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.step.cold .go{stroke:#3c7ab0}.step.heat .go{stroke:var(--gold)}
+.step.on .go{opacity:1;transform:none;animation:nudge 1.4s ease-in-out .6s infinite}
+@keyframes nudge{50%{transform:translateX(14px)}}
+.step .go path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset .9s ease .1s}
+.step.on .go path{stroke-dashoffset:0}
+@media(max-width:900px){.step .go{display:none}}
