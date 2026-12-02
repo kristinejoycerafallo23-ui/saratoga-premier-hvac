@@ -10,7 +10,7 @@ os.makedirs(out + '/assets', exist_ok=True)
 PHONE = '518-633-3308'
 TEL = '+15186333308'
 EMAIL = 'sales@saratogapremierbuilders.com'
-DOMAIN = 'https://saratogapremierbuilders.com/heatingandcooling/'
+DOMAIN = 'https://saratogapremierheatingandcooling.com/'
 
 # ---------- CSS ----------
 css = re.search(r'<style>\n(.*?)</style>', s, re.S).group(1)
@@ -516,9 +516,13 @@ for fn, title, desc, body, cur in PAGES:
 open(out + '/404.html', 'w').write(page('404.html', 'Page not found | Saratoga Premier Heating & Cooling', 'This page could not be found.',
     [head_sec('Page not found', 'We couldn&#39;t find that page', 'Try the home page, or call us at %s.' % PHONE)], None)
     )
-open(out + '/404.html', 'w').write(clean(open(out + '/404.html').read(), 0).replace('href="./"', 'href="/heatingandcooling/"'))
+_nf = open(out + '/404.html').read()
+open(out + '/404.html', 'w').write(clean(_nf, 0).replace('href="./"', 'href="/"').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/'))
+import re as _re
+_nf = open(out + '/404.html').read()
+open(out + '/404.html', 'w').write(_re.sub(r'href="(?![/#]|https?:|mailto:|tel:)', 'href="/', _nf))
 open(out + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % DOMAIN)
-# Live copy is published in the spb repo under heatingandcooling/ (saratogapremierbuilders.com/heatingandcooling/).
+# Live at saratogapremierheatingandcooling.com (GitHub Pages from this repo, CNAME file). Old saratogapremierbuilders.com/heatingandcooling/ links redirect here.
 open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (DOMAIN, '' if f == 'index.html' else f[:-5] + '/') for f, *_ in PAGES) + '</urlset>\n')
 open(out + '/README.md', 'w').write('''# Saratoga Premier Heating & Cooling website
 
@@ -526,6 +530,7 @@ Static site, hosted the same way as saratogapremierbuilders.com (GitHub Pages).
 
 - To switch on online booking, put the Calendly link in `assets/config.js` (`calendlyUrl`).
 - To switch on online payments, put the payment page link in `assets/config.js` (`paymentUrl`).
-- Live address: https://saratogapremierbuilders.com/heatingandcooling/ . After changing this repo, copy the site files (not tools/, README.md) into the `heatingandcooling/` folder of the spb repo.
+- Live address: https://saratogapremierheatingandcooling.com/ (GitHub Pages from this repo; see the CNAME file).
 ''')
+open(out + '/CNAME', 'w').write('saratogapremierheatingandcooling.com\n')
 print('built', sorted(os.listdir(out)))
