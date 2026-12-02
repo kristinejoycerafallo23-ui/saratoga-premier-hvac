@@ -42,8 +42,8 @@
 .call.hot .num{fill:var(--gold)}
 .call{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
 .call.show{opacity:1;transform:none}
-#flowS,#flowR{stroke-dasharray:8 10;animation:fl 1.1s linear infinite;opacity:.25;transition:opacity .6s}
-@keyframes fl{to{stroke-dashoffset:-36}}
+#flowS,#flowR{stroke-dasharray:0 11;animation:fl 1.1s linear infinite;opacity:.35;transition:opacity .6s}
+@keyframes fl{to{stroke-dashoffset:-33}}
 [data-s="3"] #flowS,[data-s="3"] #flowR,[data-s="4"] #flowS,[data-s="4"] #flowR,[data-s="5"] #flowS,[data-s="5"] #flowR,[data-s="6"] #flowS,[data-s="6"] #flowR{opacity:1}
 [data-s="6"] #flowS,[data-s="6"] #flowR{animation-direction:reverse}
 .wave{opacity:0;transition:opacity .6s}
@@ -69,7 +69,7 @@
 [data-s="2"] #soilGlow,[data-s="3"] #soilGlow{opacity:1}
 .tagT{transition:opacity .6s}
 .tIn{opacity:0}[data-s="5"] .tIn,[data-s="6"] .tIn{opacity:1}
-.mk{opacity:.35;transition:opacity .6s}
+.mk{opacity:.85;transition:opacity .6s}
 [data-s="2"] .mk,[data-s="3"] .mk{opacity:1}
 @media(max-width:900px){
  .hs-story{grid-template-columns:1fr;gap:0}
@@ -134,3 +134,9 @@
 .hs-step .hs-go path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset .9s ease .1s}
 .hs-step.on .hs-go path{stroke-dashoffset:0}
 @media(max-width:900px){.hs-step .hs-go{display:none}}
+
+.glowW{opacity:0;transition:opacity .8s}[data-s="5"] .glowW{opacity:1}
+.roomair{opacity:0;transition:opacity .6s}[data-s="5"] .roomair{opacity:1}
+[data-s="6"] .roomair{opacity:1}[data-s="6"] .roomair path{stroke:#3c7ab0}
+.ra{stroke-dasharray:4 4;animation:fl 1s linear infinite}
+#soilGlow{opacity:.35}
