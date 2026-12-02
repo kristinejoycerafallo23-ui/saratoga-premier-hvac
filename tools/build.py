@@ -193,6 +193,61 @@ contact_main = head_sec('Contact', 'Contact Saratoga Premier Heating &amp; Cooli
     </div>
   </section>''' % (TEL, PHONE, EMAIL, EMAIL)
 
+
+SERVICES_BENTO = """  <section class="section sv-wrap" id="services">
+    <div class="wrap">
+      <div class="sv">
+        <a class="sv-card sv-geo" href="geothermal.html">
+          <div class="sv-scene">
+            <img src="assets/house-summer.webp" width="1000" height="500" alt="" loading="lazy">
+            <svg class="sv-ground" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="400" height="150" fill="#0b3554"/><path d="M0 40H400M0 95H400" stroke="#27577c" stroke-dasharray="3 5"/>
+              <path d="M188 0V118Q188 134 200 134Q212 134 212 118V0" fill="none" stroke="#1d4a6d" stroke-width="12" stroke-linecap="round"/>
+              <path class="sv-fl c" d="M188 0V118Q188 134 200 134"/><path class="sv-fl w" d="M200 134Q212 134 212 118V0"/>
+              <g class="sv-wv"><path d="M120 70H170"/><path d="M280 70H230"/><path d="M120 112H170"/><path d="M280 112H230"/></g>
+            </svg>
+          </div>
+          <div class="sv-body">
+            <small>OUR SPECIALTY</small>
+            <h3>Geothermal systems</h3>
+            <p>Design, drilling coordination, installation and lifetime care for ground-source heat pumps.</p>
+            <ul><li>New installs and system replacements</li><li>Loop and pump diagnostics</li><li>Annual geothermal tune-ups</li></ul>
+            <span class="sv-go">Explore geothermal <i>→</i></span>
+          </div>
+        </a>
+        <a class="sv-card sv-heat" href="book.html">
+          <div class="sv-scene"><span class="glow"></span>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path class="hw" d="M40 78q-8-10 0-20t0-20 0-20"/><path class="hw" d="M60 78q-8-10 0-20t0-20 0-20"/><path class="hw" d="M80 78q-8-10 0-20t0-20 0-20"/></svg></div>
+          <div class="sv-body"><h3>Heating</h3><p>Heating installation, repairs and replacements.</p><span class="sv-go">Book heating <i>→</i></span></div>
+        </a>
+        <a class="sv-card sv-cool" href="book.html">
+          <div class="sv-scene">""" + ''.join('<i style="left:%d%%;animation-delay:-%.1fs;animation-duration:%.1fs;--s:%.2f"></i>' % (l, d, t, z) for l, d, t, z in [(8,1.2,5.5,1),(20,3.1,6.5,.7),(33,.4,5,1.2),(46,2.2,7,.8),(58,4,5.8,1),(70,1.7,6.2,.6),(82,3.5,5.2,1.1),(92,.9,6.8,.7),(14,4.6,6,.9),(64,5.1,5.4,.8)]) + """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg></div>
+          <div class="sv-body"><h3>Cooling</h3><p>Air conditioning installation and repairs.</p><span class="sv-go">Book cooling <i>→</i></span></div>
+        </a>
+        <a class="sv-card sv-maint" href="book.html">
+          <div class="sv-scene">
+            <svg viewBox="0 0 160 80" aria-hidden="true">
+              <g class="gear" transform="translate(40 40)"><path d="M-4 -26h8l1.5 7 6 2.5 6-4 5.7 5.7-4 6 2.5 6 7 1.5v8l-7 1.5-2.5 6 4 6-5.7 5.7-6-4-6 2.5-1.5 7h-8l-1.5-7-6-2.5-6 4-5.7-5.7 4-6-2.5-6-7-1.5v-8l7-1.5 2.5-6-4-6 5.7-5.7 6 4 6-2.5z"/><circle r="8"/></g>
+              <g class="list"><rect x="86" y="14" width="10" height="10" rx="2"/><rect x="86" y="35" width="10" height="10" rx="2"/><rect x="86" y="56" width="10" height="10" rx="2"/>
+                <path d="M102 19h44M102 40h38M102 61h42"/>
+                <path class="tk t1" d="M88 19l2.5 2.5 4.5-5"/><path class="tk t2" d="M88 40l2.5 2.5 4.5-5"/><path class="tk t3" d="M88 61l2.5 2.5 4.5-5"/></g>
+            </svg></div>
+          <div class="sv-body"><h3>Maintenance</h3><p>Seasonal tune-ups that keep systems efficient.</p><span class="sv-go">Book a tune-up <i>→</i></span></div>
+        </a>
+        <a class="sv-card sv-up" href="book.html">
+          <div class="sv-scene">
+            <svg viewBox="0 0 160 80" aria-hidden="true">
+              <defs><linearGradient id="svm" x1="0" x2="1"><stop offset="0" stop-color="#5a9a5a"/><stop offset=".5" stop-color="#e8b321"/><stop offset="1" stop-color="#c8553a"/></linearGradient></defs>
+              <path d="M30 70a50 50 0 0 1 100 0" fill="none" stroke="url(#svm)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M30 70a50 50 0 0 1 100 0" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 9" opacity=".8"/>
+              <g class="needle"><path d="M80 70L80 30"/><circle cx="80" cy="70" r="5"/></g>
+            </svg></div>
+          <div class="sv-body"><h3>Energy-efficient upgrades</h3><p>Replace aging equipment with high-efficiency systems.</p><span class="sv-go">Book a visit <i>→</i></span></div>
+        </a>
+      </div>
+    </div>
+  </section>"""
+
 # Home page: short teasers only; full content lives on each menu page.
 explore = '''  <section class="section" id="explore" style="padding-top:0">
     <div class="wrap">
@@ -219,7 +274,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=11"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=12"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -237,7 +292,7 @@ PAGES = [
   ('services.html', 'Geothermal & HVAC Services | Saratoga Premier Heating & Cooling',
    'Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades in Saratoga County and the New York Capital Region.',
    [head_sec('Services', 'Geothermal and HVAC services', 'Installation, repairs, maintenance and upgrades, with geothermal as our specialty.'),
-    sec['services'].replace('<p class="eyebrow">Services</p>\n      <h2 style="margin-top:12px">Geothermal first. Full HVAC service, too.</h2>', '').replace('class="svc"', 'class="svc" style="margin-top:0"'),
+    SERVICES_BENTO,
     cta], 'services.html'),
   ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
    'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
@@ -280,7 +335,7 @@ def page(fn, title, desc, body, cur):
     mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=11">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=12">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
@@ -303,7 +358,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=11">
+<link rel="stylesheet" href="assets/styles.css?v=12">
 %s
 </head>
 <body>
@@ -348,8 +403,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=11"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/config.js?v=12"></script>
+<script src="assets/site.js?v=12"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)
