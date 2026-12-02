@@ -219,7 +219,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=6"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=7"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -266,7 +266,7 @@ def page(fn, title, desc, body, cur):
     nav = '\n      '.join('<a%s href="%s"%s>%s</a>' % (' class="geo"' if h == 'geothermal.html' else '', h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=6">'
+        lds += '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap">\n<link rel="stylesheet" href="assets/home.css?v=7">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = relink('\n\n'.join(body))

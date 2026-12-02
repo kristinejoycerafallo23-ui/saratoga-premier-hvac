@@ -116,11 +116,15 @@
 
 <section class="spec">
   <div class="wrap">
-    <div class="grid rv">
-      <div class="c"><small>GROUND · 6 FT</small><b><span data-to="50">0</span>°F</b><p>All year, through January cold snaps and August heat.</p></div>
-      <div class="c"><small>EFFICIENCY</small><b><span data-to="3">0</span>–<span data-to="5">0</span>×</b><p>Units of heat moved for every unit of electricity.</p></div>
-      <div class="c"><small>HEAT PUMP LIFE</small><b><span data-to="20">0</span>–<span data-to="25">0</span> yrs</b><p>Typical life of the indoor heat pump.</p></div>
-      <div class="c"><small>LOOP LIFE</small><b><span data-to="50">0</span>+ yrs</b><p>The buried loop often lasts 50 years or more.</p></div>
+    <div class="grid">
+      <div class="c"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="28" rx="5" class="o"/><circle cx="24" cy="37" r="7" class="o"/><circle cx="24" cy="37" r="4" class="f"/><rect x="22.5" y="14" width="3" height="20" rx="1.5" class="f therm"/><path d="M33 12h5M33 18h3M33 24h5" class="o t"/></svg>
+        <small>GROUND · 6 FT</small><b><span data-to="50">0</span><i>°F</i></b><p>All year, through January cold snaps and August heat.</p></div>
+      <div class="c"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0" class="o"/><path d="M12 34a12 12 0 0 1 3-8M24 18v3M33 26l2-2" class="o t"/><g class="needle"><path d="M24 34L34 23" class="o n"/></g><circle cx="24" cy="34" r="2.5" class="f"/></svg>
+        <small>EFFICIENCY</small><b><span data-to="3">0</span>–<span data-to="5">0</span><i>×</i></b><p>Units of heat moved for every unit of electricity.</p></div>
+      <div class="c"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="2" class="o"/><g class="fan"><circle cx="24" cy="24" r="9" class="o"/><path d="M24 15v18M15 24h18M17.6 17.6l12.8 12.8M30.4 17.6L17.6 30.4" class="o t"/></g><circle cx="24" cy="24" r="2.5" class="f"/></svg>
+        <small>HEAT PUMP LIFE</small><b><span data-to="20">0</span>–<span data-to="25">0</span><i>yrs</i></b><p>Typical life of the indoor heat pump.</p></div>
+      <div class="c"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12H44" class="o t"/><path d="M19 12V36a5 5 0 0 0 10 0V12" class="o"/><path d="M19 12V36a5 5 0 0 0 10 0V12" class="flow"/></svg>
+        <small>LOOP LIFE</small><b><span data-to="50">0</span><i>+ yrs</i></b><p>The buried loop often lasts 50 years or more.</p></div>
     </div>
   </div>
 </section>
