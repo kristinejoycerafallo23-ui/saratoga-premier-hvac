@@ -187,10 +187,20 @@ contact_main = head_sec('Contact', 'Contact Saratoga Premier Heating &amp; Cooli
     </div>
   </section>''' % (TEL, PHONE, EMAIL, EMAIL)
 
+# Home page: short teasers only; full content lives on each menu page.
+explore = '''  <section class="section" id="explore">
+    <div class="wrap">
+      <div class="svc" style="margin-top:0">
+        <a class="card rise" href="geothermal.html"><h3>Geothermal</h3><p>How it works, what it could save you, and our installation process.</p><span class="more">Learn more →</span></a>
+        <a class="card rise" href="services.html"><h3>Services</h3><p>Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades.</p><span class="more">View services →</span></a>
+        <a class="card rise" href="care-plans.html"><h3>Care plans</h3><p>Yearly tune-ups, priority scheduling and repair discounts. From $15 a month.</p><span class="more">Compare plans →</span></a>
+      </div>
+    </div>
+  </section>'''
 PAGES = [
   ('index.html', 'Saratoga Premier Heating & Cooling | Geothermal Heating & Cooling, Saratoga County NY',
    'Geothermal heat pump installation, service and maintenance in Saratoga County and the New York Capital Region. Book online or call 518-633-3308.',
-   [hero, sec['how'], sec['savings'], sec['services'], sec['process'], sec['plans'], sec['customers'], faq, cta], None),
+   [hero, explore, sec['customers'], cta], None),
   ('geothermal.html', 'Geothermal Heat Pumps in Saratoga County NY | Saratoga Premier',
    'How geothermal heating and cooling works, what it could save you, New York incentives, and our installation process. Free assessments in Saratoga County.',
    [hero.replace('<h1 ', '<h1 ').replace('id="top"', 'id="geothermal"'), sec['how'], sec['savings'], sec['process'], faq, cta], 'geothermal.html'),
@@ -201,7 +211,7 @@ PAGES = [
     cta], 'services.html'),
   ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
    'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
-   [sec['plans'].replace('style="padding-top:0"', ''), sec['customers'], cta], 'care-plans.html'),
+   [sec['plans'].replace('style="padding-top:0"', ''), cta], 'care-plans.html'),
   ('book.html', 'Book Service Online | Saratoga Premier Heating & Cooling',
    'Book a free geothermal assessment, a tune-up or a repair visit online.', [book_main], 'book.html'),
   ('pay.html', 'Pay My Bill | Saratoga Premier Heating & Cooling',
@@ -247,7 +257,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=2">
+<link rel="stylesheet" href="assets/styles.css?v=3">
 %s
 </head>
 <body>
@@ -288,8 +298,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=2"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/config.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)

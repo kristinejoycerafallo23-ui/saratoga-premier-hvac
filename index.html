@@ -17,9 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=2">
+<link rel="stylesheet" href="assets/styles.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Saratoga Premier Heating and Cooling", "telephone": "+1-518-633-3308", "email": "sales@saratogapremierbuilders.com", "logo": "https://hvac.saratogapremierbuilders.com/assets/app-icon-512.png", "url": "https://hvac.saratogapremierbuilders.com/", "address": {"@type": "PostalAddress", "streetAddress": "3031 State Route 40", "addressLocality": "Greenwich", "addressRegion": "NY", "postalCode": "12834", "addressCountry": "US"}, "areaServed": ["Saratoga County, NY", "New York Capital Region"], "parentOrganization": {"@type": "Organization", "name": "Saratoga Premier Builders", "url": "https://saratogapremierbuilders.com/"}, "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geothermal heat pump installation and service"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does geothermal cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your home and the loop type. Your free assessment includes a written estimate with available rebates and credits."}}, {"@type": "Question", "name": "Will it keep my home warm in a Saratoga winter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ground below the frost line stays near 50\u00b0F no matter the air temperature, so output stays steady on the coldest nights."}}, {"@type": "Question", "name": "How long do the systems last?", "acceptedAnswer": {"@type": "Answer", "text": "Indoor heat pumps typically last 20 to 25 years. The buried loop often lasts 50 years or more."}}, {"@type": "Question", "name": "Does drilling ruin my yard?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical loops need only a small area. We restore the site when the work is done."}}]}</script>
 </head>
 <body>
 <header class="top">
@@ -106,126 +105,12 @@
     </div>
   </section>
 
-  <section class="section" id="how">
+  <section class="section" id="explore">
     <div class="wrap">
-      <p class="eyebrow">How geothermal works</p>
-      <h2 style="margin-top:12px;max-width:28ch">Free heat is stored under your lawn. We move it where you need it.</h2>
-      <div class="how-grid">
-        <article class="rise"><h3>Collect</h3><p>Water circulates through a sealed loop of pipe buried in your yard. Because the ground stays near 50°F, the water picks up heat even on the coldest night.</p></article>
-        <article class="rise"><h3>Concentrate</h3><p>The heat pump in your basement raises that warmth to a comfortable 70°F. Every unit of electricity it uses moves three to five units of heat.</p></article>
-        <article class="rise"><h3>Deliver, or reverse</h3><p>Warm air flows through your ducts in winter. In summer the system runs backward, moving heat out of your home and into the cool ground.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" id="savings">
-    <div class="wrap">
-      <p class="eyebrow">Savings estimator</p>
-      <h2 style="margin-top:12px">What could geothermal save on your heating bill?</h2>
-      <div class="calc">
-        <div class="calc-in">
-          <div class="field">
-            <label for="fuel">How do you heat your home today?</label>
-            <select id="fuel">
-              <option value="oil">Heating oil</option>
-              <option value="propane" selected>Propane</option>
-              <option value="elec">Electric baseboard</option>
-              <option value="gas">Natural gas</option>
-            </select>
-          </div>
-          <div class="field">
-            <div class="range-row"><label for="cost">Yearly heating cost</label><output id="costOut" for="cost">$3,000</output></div>
-            <input id="cost" type="range" min="800" max="8000" step="100" value="3000">
-          </div>
-          <p class="muted">Ground-loop systems last up to 24 years indoors and 50+ years underground, according to the U.S. Department of Energy.</p>
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <div><p class="muted" id="saveLabel">Estimated yearly savings</p><p class="big reading" id="save">$0</p></div>
-          <div class="bars">
-            <div class="bar"><span style="font-family:var(--body)">Today</span><i id="barNow" style="width:100%"></i><span id="now">$0</span></div>
-            <div class="bar geo"><span style="font-family:var(--body)">Geothermal</span><i id="barGeo" style="width:50%"></i><span id="geo">$0</span></div>
-          </div>
-          <p class="muted" id="note">Over 20 years: <b class="reading" id="twenty" style="color:var(--band-ink)">$0</b></p>
-          <p class="fine">Estimate only. Compares the cost of the same amount of heat, assuming a geothermal system efficiency (COP) of 3.6 and approximate New York prices: electricity $0.25/kWh, heating oil $3.75/gal at 85% efficiency, propane $3.25/gal at 90%, natural gas $1.60/therm at 95%. Your free assessment uses your real usage and rates.</p>
-        </div>
-      </div>
-      <div class="incent rise">
-        <div>
-          <h3>Rebates and tax credits can cover a large share of the cost.</h3>
-          <p class="muted">New York offers a state geothermal tax credit, and local utilities pay Clean Heat rebates for ground-source heat pumps. We handle the paperwork for you.</p>
-        </div>
-        <a class="btn btn-line" href="book.html">Check my incentives</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <p class="eyebrow">Services</p>
-      <h2 style="margin-top:12px">Geothermal first. Full HVAC service, too.</h2>
-      <div class="svc">
-        <a class="card feature rise" href="geothermal.html">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b321" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M9 14v5a3 3 0 0 0 6 0v-5"/></svg></span>
-          <h3>Geothermal systems</h3>
-          <p>Design, drilling coordination, installation and lifetime care for ground-source heat pumps.</p>
-          <ul><li>New installs and system replacements</li><li>Loop and pump diagnostics</li><li>Annual geothermal tune-ups</li></ul>
-          <span class="more">Explore geothermal →</span>
-        </a>
-        <a class="card rise" href="book.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><h3>Heating</h3><p>Heating installation, repairs and replacements.</p><span class="more">Book heating →</span></a>
-        <a class="card rise" href="book.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--glacier)" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7 4 17"/></svg></span><h3>Cooling</h3><p>Air conditioning installation and repairs.</p><span class="more">Book cooling →</span></a>
-        <a class="card rise" href="book.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--spruce)" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h3>Maintenance</h3><p>Seasonal tune-ups that keep systems efficient.</p><span class="more">Book a tune-up →</span></a>
-        <a class="card rise" href="book.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Energy-efficient upgrades</h3><p>Replace aging equipment with high-efficiency systems.</p><span class="more">Book a visit →</span></a>
-                      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <p class="eyebrow">Your geothermal project</p>
-      <h2 style="margin-top:12px">From first visit to first warm winter</h2>
-      <div class="steps">
-        <ol>
-          <li class="rise"><span class="dot">1</span><h3>Free assessment</h3><p>We look at your home, your current bills and your yard.</p></li>
-          <li class="rise"><span class="dot">2</span><h3>Custom design</h3><p>Loop size and heat pump matched to your home, with incentives applied.</p></li>
-          <li class="rise"><span class="dot">3</span><h3>Installation</h3><p>Drilling, ground loop and indoor heat pump.</p></li>
-          <li class="rise"><span class="dot">4</span><h3>Lifetime care</h3><p>Regular tune-ups keep the system running efficiently.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="plans" style="padding-top:0">
-    <div class="wrap">
-      <p class="eyebrow">Maintenance plans</p>
-      <h2 style="margin-top:12px">Premier Care plans</h2>
-      <p class="lead" style="margin-top:10px">Yearly maintenance that keeps your system efficient and catches problems before the cold sets in.</p>
-      <div class="plans">
-        <article class="plan feat rise">
-          <p class="eyebrow">Geothermal</p>
-          <h3>Premier Geothermal Care</h3>
-          <p class="price"><span class="reading">$19</span>/month <small>or $219/year</small></p>
-          <ul>
-            <li>Annual geothermal inspection and tune-up</li>
-            <li>Loop pressure, flow and antifreeze check</li>
-            <li>Refrigerant, electrical and thermostat check</li>
-            <li>Air filter replacement at each visit</li>
-            <li>Priority scheduling</li>
-            <li>15% off repairs, no diagnostic fee</li>
-          </ul>
-          <a class="btn btn-heat" href="book.html">Join Geothermal Care</a>
-        </article>
-        <article class="plan rise">
-          <p class="eyebrow">Furnace, boiler &amp; AC</p>
-          <h3>Premier Comfort Care</h3>
-          <p class="price"><span class="reading">$15</span>/month <small>or $169/year</small></p>
-          <ul>
-            <li>Two tune-ups a year: heating in fall, cooling in spring</li>
-            <li>Safety and carbon monoxide check</li>
-            <li>Priority scheduling</li>
-            <li>10% off repairs</li>
-          </ul>
-          <a class="btn btn-line" href="book.html">Join Comfort Care</a>
-        </article>
+      <div class="svc" style="margin-top:0">
+        <a class="card rise" href="geothermal.html"><h3>Geothermal</h3><p>How it works, what it could save you, and our installation process.</p><span class="more">Learn more →</span></a>
+        <a class="card rise" href="services.html"><h3>Services</h3><p>Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades.</p><span class="more">View services →</span></a>
+        <a class="card rise" href="care-plans.html"><h3>Care plans</h3><p>Yearly tune-ups, priority scheduling and repair discounts. From $15 a month.</p><span class="more">Compare plans →</span></a>
       </div>
     </div>
   </section>
@@ -243,24 +128,6 @@
           <a class="act" href="book.html"><div>Book a tune-up<span>Yearly geothermal maintenance</span></div></a>
           <a class="act" href="pay.html"><div>Pay an invoice<span>Card or bank transfer</span></div></a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="areas" style="padding-top:0">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Service areas</p>
-        <h2 style="margin-top:12px">Serving Saratoga County and the New York Capital Region</h2>
-        
-      </div>
-      <div>
-        <p class="eyebrow">Questions</p>
-        <h2 style="margin-top:12px;margin-bottom:8px">Geothermal FAQ</h2>
-        <details><summary>How much does geothermal cost?</summary><p>It depends on your home and the loop type. Your free assessment includes a written estimate with available rebates and credits.</p></details>
-        <details><summary>Will it keep my home warm in a Saratoga winter?</summary><p>Yes. The ground below the frost line stays near 50°F no matter the air temperature, so output stays steady on the coldest nights.</p></details>
-        <details><summary>How long do the systems last?</summary><p>Indoor heat pumps typically last 20 to 25 years. The buried loop often lasts 50 years or more.</p></details>
-        <details><summary>Does drilling ruin my yard?</summary><p>Vertical loops need only a small area. We restore the site when the work is done.</p></details>
       </div>
     </div>
   </section>
@@ -295,7 +162,7 @@
   <a class="btn btn-line" href="tel:+15186333308" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=2"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/config.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
