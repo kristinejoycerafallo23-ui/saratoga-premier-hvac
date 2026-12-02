@@ -5,6 +5,7 @@
     <h1>Heat and cool your home <br class="nh-br">with <em>the earth beneath it.</em></h1>
     <p class="nh-sub">Six feet under Saratoga, the ground stays near 50°F all year. A geothermal heat pump uses that steady temperature to warm your home in winter and cool it in summer.</p>
     <div class="nh-acts"><a class="btn btn-bronze" href="../book.html">Book a geothermal assessment</a><a class="btn btn-ghost nh-ghost" href="../geothermal.html#savings">See what you could save</a></div>
+    <p class="nh-price">First visit: <b>$99.99</b> · 30 min</p>
   </div>
   <div class="nh-scene"><img class="nh-house" src="assets/house-winter.webp" width="1000" height="500" alt="A Saratoga home heated by geothermal on a winter evening"></div>
   <div class="nh-facts">
@@ -164,7 +165,7 @@
 
 <section class="end">
   <div class="wrap">
-    <div class="rv"><h2>Book a geothermal assessment</h2><p>We visit your home, look at your current heating costs and your yard, and give you a written estimate with available incentives.</p></div>
+    <div class="rv"><h2>Book a geothermal assessment</h2><p>We visit your home, look at your current heating costs and your yard, and give you a written estimate with available incentives.</p><p class="price-note">First visit: <b>$99.99</b> · 30 min</p></div>
     <div class="acts rv" style="--d:.15s"><a class="btn btn-gold" href="../book.html">Book online</a><a class="btn btn-ghost" href="tel:+15186333308">Call 518-633-3308</a></div>
   </div>
 </section>
