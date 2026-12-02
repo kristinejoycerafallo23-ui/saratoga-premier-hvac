@@ -39,7 +39,7 @@ css += '''
 footer .wrap.legal{display:block}
 div.act::after{content:none}
 '''
-open(out + '/assets/styles.css', 'w').write(css)
+open(out + '/assets/styles.css', 'w').write(css + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read())
 
 # ---------- JS ----------
 js = re.search(r'<script>\n\(function\(\)\{\n(.*?)\}\)\(\);\n</script>', s, re.S).group(1)
@@ -90,7 +90,7 @@ site_js = '''/* Saratoga Premier Heating & Cooling */
   if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; var pn = $('payNotice'); if (pn) pn.hidden = true; }
 })();
 '''
-open(out + '/assets/site.js', 'w').write(site_js)
+open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read())
 open(out + '/assets/config.js', 'w').write('''/* Fill these in to switch on online booking and payments. */
 window.SP_CONFIG = {
   calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
@@ -257,7 +257,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=3">
+<link rel="stylesheet" href="assets/styles.css?v=4">
 %s
 </head>
 <body>
@@ -298,8 +298,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/config.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)
