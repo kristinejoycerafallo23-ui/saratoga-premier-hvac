@@ -321,4 +321,4 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 /* Highlighted key phrases */
 .hl{font-weight:600;color:var(--ink);background:linear-gradient(transparent 60%,rgba(232,179,33,.32) 60%);padding:0 2px;border-radius:2px}
 .band .hl,.hs-end .hl{color:#fff;background:linear-gradient(transparent 60%,rgba(232,179,33,.4) 60%)}
-.hs-spec .hl,.hs-step.hs-first .hl{background:none;padding:0}.hs-spec .hl{color:#e8b321;font-weight:500}
+.hs-spec .hl{background:none;padding:0}.hs-spec .hl{color:#e8b321;font-weight:500}
