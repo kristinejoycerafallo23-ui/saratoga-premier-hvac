@@ -254,7 +254,7 @@ explore = '''  <section class="section" id="explore" style="padding-top:0">
       <div class="svc" style="margin-top:0">
         <a class="card rise" href="geothermal.html"><h3>Geothermal</h3><p>How it works, what it could save you, and our installation process.</p><span class="more">Learn more →</span></a>
         <a class="card rise" href="services.html"><h3>Services</h3><p>Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades.</p><span class="more">View services →</span></a>
-        <a class="card rise" href="care-plans.html"><h3>Care plans</h3><p>Yearly tune-ups, priority scheduling and repair discounts. From $15 a month.</p><span class="more">Compare plans →</span></a>
+        <a class="card rise" href="care-plans.html"><h3>Care plans</h3><p>Yearly tune-ups, priority scheduling and repair discounts. From $69.99 a month.</p><span class="more">Compare plans →</span></a>
       </div>
     </div>
   </section>'''
@@ -274,13 +274,83 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=26"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=27"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
            ".hs .btn-gold{background:var(--gold);color:var(--deep)}\n.hs-end .btn-line{color:#fff}\n.hs h1,.hs h2,.hs h3{font-weight:500}\n")
 open(out + '/assets/home.css', 'w').write('/* Home page scroll story */\n' + HS_HEAD + hc)
 open(out + '/assets/home.js', 'w').write(re.sub(r"'[^']*'", lambda m: hs_sel(m.group(0)), open(SRC + '/c.js').read()))
+
+PLANS_HTML = """  <section class="section pc" id="plans">
+    <div class="wrap">
+      <p class="eyebrow">Premier Care Membership Program</p>
+      <h1 style="margin-top:12px">Premier Care plans</h1>
+      <p class="lead" style="margin-top:10px">Regular maintenance that keeps your system efficient and catches problems early. Pay monthly or save by prepaying for the year.</p>
+      <div class="pc-plans">
+        <article class="pc-plan rise">
+          <p class="pc-tag">Furnace, boiler &amp; AC</p>
+          <h3>Premier Comfort Care</h3>
+          <p class="pc-price"><b>$69.99</b>/month</p>
+          <p class="pc-pre">$799 a year when prepaid</p>
+          <ul>
+            <li>Two annual maintenance visits</li>
+            <li>Heating and cooling system tune-ups</li>
+            <li>Safety and carbon monoxide inspections</li>
+            <li>Standard system cleaning</li>
+            <li>Priority scheduling</li>
+            <li class="pc-off">5% off eligible repairs</li>
+          </ul>
+          <a class="btn btn-line" href="book.html">Join Comfort Care</a>
+        </article>
+        <article class="pc-plan pc-feat rise">
+          <p class="pc-tag">Geothermal</p>
+          <h3>Premier Geothermal Care</h3>
+          <p class="pc-price"><b>$89.99</b>/month</p>
+          <p class="pc-pre">$999 a year when prepaid</p>
+          <ul>
+            <li>Comprehensive annual geothermal maintenance</li>
+            <li>Loop pressure and flow testing</li>
+            <li>Antifreeze testing</li>
+            <li>Refrigerant and electrical inspections</li>
+            <li>Standard filter replacement</li>
+            <li>Priority scheduling</li>
+            <li>Waived standard diagnostic fees</li>
+            <li class="pc-off">7.5% off eligible repairs</li>
+          </ul>
+          <a class="btn btn-heat" href="book.html">Join Geothermal Care</a>
+        </article>
+        <article class="pc-plan pc-elite rise">
+          <p class="pc-tag">Our most complete plan</p>
+          <h3>Premier Elite Care</h3>
+          <p class="pc-price"><b>$129.99</b>/month</p>
+          <p class="pc-pre">$1,449 a year when prepaid</p>
+          <ul>
+            <li>Two comprehensive annual maintenance visits</li>
+            <li>Highest scheduling priority</li>
+            <li>Waived standard diagnostic fees</li>
+            <li>Standard filter replacements</li>
+            <li>Water heater inspection</li>
+            <li>Indoor air quality assessment</li>
+            <li>Annual system performance report</li>
+            <li>No after-hours surcharge for eligible service calls</li>
+            <li class="pc-off">10% off eligible repairs</li>
+          </ul>
+          <a class="btn btn-heat" href="book.html">Join Elite Care</a>
+        </article>
+      </div>
+      <div class="pc-terms">
+        <p class="pc-th">Membership terms</p>
+        <ul>
+          <li>Monthly memberships require a 12-month commitment.</li>
+          <li>Repair discounts cannot be combined with other promotions.</li>
+          <li>Additional equipment requires additional coverage.</li>
+          <li>Replacement parts, refrigerant and specialty filters are not included.</li>
+          <li>Equipment replacement and new installations are excluded from repair discounts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>"""
 
 PAGES = [
   ('index.html', 'Saratoga Premier Heating & Cooling | Geothermal Heating & Cooling, Saratoga County NY',
@@ -295,8 +365,8 @@ PAGES = [
     SERVICES_BENTO,
     cta], 'services.html'),
   ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
-   'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
-   [sec['plans'].replace('style="padding-top:0"', '').replace('<h2 style="margin-top:12px">Premier Care plans</h2>', '<h1 style="margin-top:12px">Premier Care plans</h1>'), cta], 'care-plans.html'),
+   'Premier Care Membership Program: Comfort, Geothermal and Elite maintenance plans with priority scheduling and repair discounts. From $69.99 a month or $799 a year prepaid.',
+   [PLANS_HTML, cta], 'care-plans.html'),
   ('learn.html', 'Why HVAC Maintenance Matters | Saratoga Premier Heating & Cooling',
    'What the U.S. Department of Energy and ENERGY STAR say about heating and cooling costs, maintenance, duct leaks, safety and geothermal efficiency.',
    [open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn.html')).read().replace('%TEL%', TEL).replace('%PHONE%', PHONE).replace('%EMAIL%', EMAIL)], 'learn.html'),
@@ -324,7 +394,7 @@ NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-
 
 HL = ['near 50°F all year', 'stays near 50°F', 'no oil or propane deliveries', 'three to five units of heat', 'comfortable 70°F',
       'written estimate', 'available incentives', 'incentives applied', '20 to 25 years', '50 years or more',
-      'priority scheduling', 'repair discounts', 'From $15 a month', 'From $15/month', 'Free assessment']
+      'priority scheduling', 'repair discounts', 'From $69.99 a month', '12-month commitment', 'Free assessment']
 def highlight(h):
     def para(m):
         t = m.group(2)
@@ -339,7 +409,7 @@ def page(fn, title, desc, body, cur):
     mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=26">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=27">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
@@ -362,7 +432,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=26">
+<link rel="stylesheet" href="assets/styles.css?v=27">
 %s
 </head>
 <body>
@@ -407,8 +477,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=26"></script>
-<script src="assets/site.js?v=26"></script>
+<script src="assets/config.js?v=27"></script>
+<script src="assets/site.js?v=27"></script>
 </body>
 </html>
 ''' % (CLEAN_JS if fn == 'index.html' else '', title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn in ('index.html', '404.html') else fn[:-5] + '/'), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)
