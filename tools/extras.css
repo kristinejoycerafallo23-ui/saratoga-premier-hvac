@@ -6,7 +6,8 @@
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
 .mnav{display:none}
-@media (max-width:1100px){
+@media (max-width:1240px){
+  .nav{display:none}.top-cta{margin-left:auto}
   .menu-btn{display:inline-flex}
   .mnav:not([hidden]){display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(2,29,48,.35);padding:8px 20px 20px;max-height:calc(100svh - 72px);overflow:auto;animation:mnavIn .25s ease}
   .mnav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 1rem var(--display)}

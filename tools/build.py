@@ -39,7 +39,7 @@ css += '''
 footer .wrap.legal{display:block}
 div.act::after{content:none}
 '''
-open(out + '/assets/styles.css', 'w').write(css.replace('"Space Grotesk", "Inter"', '"Montserrat", "Poppins"').replace('--body:"Inter"', '--body:"Poppins"').replace('"Space Grotesk"', '"Montserrat"').replace('"Inter"', '"Poppins"') + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.css')).read())
+open(out + '/assets/styles.css', 'w').write(css.replace('"Space Grotesk", "Inter"', '"Montserrat", "Poppins"').replace('--body:"Inter"', '--body:"Poppins"').replace('"Space Grotesk"', '"Montserrat"').replace('"Inter"', '"Poppins"') + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.css')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn.css')).read())
 
 # ---------- JS ----------
 js = re.search(r'<script>\n\(function\(\)\{\n(.*?)\}\)\(\);\n</script>', s, re.S).group(1)
@@ -90,7 +90,7 @@ site_js = '''/* Saratoga Premier Heating & Cooling */
   if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; $('payBtn').href = window.SP_CONFIG.paymentUrl; var pn = $('payNotice'); if (pn) pn.hidden = true; }
 })();
 '''
-open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.js')).read())
+open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn.js')).read())
 open(out + '/assets/config.js', 'w').write('''/* Fill these in to switch on online booking and payments. */
 window.SP_CONFIG = {
   calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
@@ -274,7 +274,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=15"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=17"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -297,6 +297,9 @@ PAGES = [
   ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
    'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
    [sec['plans'].replace('style="padding-top:0"', '').replace('<h2 style="margin-top:12px">Premier Care plans</h2>', '<h1 style="margin-top:12px">Premier Care plans</h1>'), cta], 'care-plans.html'),
+  ('learn.html', 'Why HVAC Maintenance Matters | Saratoga Premier Heating & Cooling',
+   'What the U.S. Department of Energy and ENERGY STAR say about heating and cooling costs, maintenance, duct leaks, safety and geothermal efficiency.',
+   [open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn.html')).read().replace('%TEL%', TEL).replace('%PHONE%', PHONE).replace('%EMAIL%', EMAIL)], 'learn.html'),
   ('book.html', 'Book Service Online | Saratoga Premier Heating & Cooling',
    'Book a free geothermal assessment, a tune-up or a repair visit online.', [book_main], 'book.html'),
   ('pay.html', 'Pay My Bill | Saratoga Premier Heating & Cooling',
@@ -315,7 +318,7 @@ faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
     for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', faq)]}
 
-NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-plans.html', 'Care plans'), ('contact.html', 'Contact'), ('pay.html', 'Pay my bill')]
+NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-plans.html', 'Care plans'), ('learn.html', 'Learn'), ('contact.html', 'Contact'), ('pay.html', 'Pay my bill')]
 
 
 HL = ['near 50°F all year', 'stays near 50°F', 'no oil or propane deliveries', 'three to five units of heat', 'comfortable 70°F',
@@ -335,7 +338,7 @@ def page(fn, title, desc, body, cur):
     mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=15">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=17">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
@@ -358,7 +361,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=15">
+<link rel="stylesheet" href="assets/styles.css?v=17">
 %s
 </head>
 <body>
@@ -394,7 +397,7 @@ def page(fn, title, desc, body, cur):
       <p style="color:var(--band-ink)"><a href="tel:%s">%s</a><br><a href="mailto:%s">%s</a><br>3031 State Route 40, Greenwich, NY 12834</p>
     </div>
     <div><h4>Geothermal</h4><ul><li><a href="geothermal.html#how">How it works</a></li><li><a href="geothermal.html#savings">Savings &amp; incentives</a></li><li><a href="book.html">Free assessment</a></li><li><a href="geothermal.html#areas">FAQ</a></li></ul></div>
-    <div><h4>Customers</h4><ul><li><a href="book.html">Book service</a></li><li><a href="pay.html">Pay my bill</a></li><li><a href="care-plans.html">Premier Care plans</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Customers</h4><ul><li><a href="book.html">Book service</a></li><li><a href="pay.html">Pay my bill</a></li><li><a href="care-plans.html">Premier Care plans</a></li><li><a href="services.html">Services</a></li><li><a href="learn.html">Why maintenance matters</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
   <div class="wrap legal">&copy; 2026 Saratoga Premier Heating and Cooling. A sister company of <a href="https://saratogapremierbuilders.com/">Saratoga Premier Builders</a>.</div>
 </footer>
@@ -403,8 +406,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=15"></script>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/config.js?v=17"></script>
+<script src="assets/site.js?v=17"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)

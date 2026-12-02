@@ -7,7 +7,7 @@
   btn.addEventListener('click', function(){ set(nav.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
   document.addEventListener('click', function(e){ if (!nav.hidden && !nav.contains(e.target) && !btn.contains(e.target)) set(false); });
-  window.addEventListener('resize', function(){ if (innerWidth > 1100 && !nav.hidden) set(false); });
+  window.addEventListener('resize', function(){ if (innerWidth > 1240 && !nav.hidden) set(false); });
 })();
 
 /* Weather across the whole page: window.SPWeather('snow' | 'sun' | 'off') */
