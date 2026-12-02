@@ -112,3 +112,5 @@
 @media (prefers-reduced-motion: reduce){.sv-card *{animation:none!important}.sv-maint .list .tk{stroke-dashoffset:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .wx-sun .disc,.wx-sun .rays,.wx-sun .flare{display:none}
+/* room for the Learn link: tighter nav on mid-size screens */
+@media (max-width:1480px){.nav{gap:18px;font-size:.9rem;margin-left:28px}.top .nav{justify-content:flex-end;flex:1}}
