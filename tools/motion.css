@@ -22,8 +22,6 @@ header.top.scrolled{box-shadow:0 6px 24px -12px rgba(2,29,48,.25)}
 .motion .hero h1.in .w{opacity:1;transform:none}
 
 /* Eyebrow rule draws in */
-.motion .eyebrow{position:relative}
-.motion .eyebrow.rv::after{content:"";display:block;width:28px;height:1px;margin-top:8px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s ease calc(var(--d,0s) + .25s)}
 .motion .eyebrow.rv.in::after{transform:scaleX(1)}
 
 /* Cards and actions */
@@ -53,9 +51,16 @@ a.card:hover .ico svg{transform:rotate(-8deg) scale(1.12)}
 @media (prefers-reduced-motion: reduce){
   .hero::before,.page-head::before{animation:none}
   .motion .rv,.motion .hero h1 .w{opacity:1!important;transform:none!important;transition:none!important}
-  .motion .eyebrow.rv::after{transform:scaleX(1);transition:none}
   .card,.act,.plan,.btn,.more,.ico svg{transition:none}
   a.card:hover,a.act:hover,.plan:hover,.btn:hover{transform:none}
   .reading.tick{animation:none}
   .progress{display:none}
 }
+
+/* Soft alternating section backgrounds */
+main > section.section:not(.band):nth-of-type(even){background:#edf1f3}
+main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!important}
+/* Highlighted key phrases */
+.hl{font-weight:600;color:var(--ink);background:linear-gradient(transparent 60%,rgba(232,179,33,.32) 60%);padding:0 2px;border-radius:2px}
+.band .hl,.hs-end .hl{color:#fff;background:linear-gradient(transparent 60%,rgba(232,179,33,.4) 60%)}
+.hs-spec .hl,.hs-step.hs-first .hl{background:none;padding:0}.hs-spec .hl{color:#e8b321;font-weight:500}

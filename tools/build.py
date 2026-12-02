@@ -39,7 +39,7 @@ css += '''
 footer .wrap.legal{display:block}
 div.act::after{content:none}
 '''
-open(out + '/assets/styles.css', 'w').write(css + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read())
+open(out + '/assets/styles.css', 'w').write(css.replace('"Space Grotesk", "Inter"', '"Montserrat", "Poppins"').replace('--body:"Inter"', '--body:"Poppins"').replace('"Space Grotesk"', '"Montserrat"').replace('"Inter"', '"Poppins"') + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read())
 
 # ---------- JS ----------
 js = re.search(r'<script>\n\(function\(\)\{\n(.*?)\}\)\(\);\n</script>', s, re.S).group(1)
@@ -219,7 +219,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=7"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=8"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -262,14 +262,27 @@ faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
 
 NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-plans.html', 'Care plans'), ('contact.html', 'Contact'), ('pay.html', 'Pay my bill')]
 
+
+HL = ['near 50°F all year', 'stays near 50°F', 'no oil or propane deliveries', 'three to five units of heat', 'comfortable 70°F',
+      'written estimate', 'available incentives', 'incentives applied', '20 to 25 years', '50 years or more',
+      'priority scheduling', 'repair discounts', 'From $15 a month', 'From $15/month', 'Free assessment']
+def highlight(h):
+    def para(m):
+        t = m.group(2)
+        for ph in HL:
+            if ph in t and 'class="hl"' not in t.split(ph)[0][-40:]:
+                t = t.replace(ph, '<strong class="hl">%s</strong>' % ph, 1)
+        return m.group(1) + t + '</p>'
+    return re.sub(r'(<p(?: [^>]*)?>)(.*?)</p>', para, h, flags=re.S)
+
 def page(fn, title, desc, body, cur):
     nav = '\n      '.join('<a%s href="%s"%s>%s</a>' % (' class="geo"' if h == 'geothermal.html' else '', h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap">\n<link rel="stylesheet" href="assets/home.css?v=7">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=8">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
-    main = relink('\n\n'.join(body))
+    main = highlight(relink('\n\n'.join(body)))
     return '''<!doctype html>
 <html lang="en">
 <head>
@@ -288,8 +301,8 @@ def page(fn, title, desc, body, cur):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 %s
 </head>
 <body>
@@ -330,8 +343,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=6"></script>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/config.js?v=8"></script>
+<script src="assets/site.js?v=8"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)
