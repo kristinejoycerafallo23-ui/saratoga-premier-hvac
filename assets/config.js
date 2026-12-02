@@ -1,5 +1,5 @@
 /* Fill these in to switch on online booking and payments. */
 window.SP_CONFIG = {
-  calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
+  calendlyUrl: "https://calendly.com/saratogapremierbuilders-sales/book-a-service-visit",
   paymentUrl: ""     // the secure payment page link from your payment provider
 };
