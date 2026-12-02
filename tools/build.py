@@ -274,7 +274,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=19"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=20"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -318,6 +318,7 @@ faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
     for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', faq)]}
 
+CLEAN_JS = '\n<script>if (/\\/index\\.html$/.test(location.pathname)) history.replaceState(null, \'\', location.pathname.replace(/index\\.html$/, \'\') + location.search + location.hash)</script>'
 NAV = [('geothermal.html', 'Geothermal'), ('services.html', 'Services'), ('care-plans.html', 'Care plans'), ('learn.html', 'Learn'), ('contact.html', 'Contact'), ('pay.html', 'Pay my bill')]
 
 
@@ -338,14 +339,14 @@ def page(fn, title, desc, body, cur):
     mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=19">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=20">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
     return '''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">%s
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%s</title>
 <meta name="description" content="%s">
@@ -361,7 +362,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=19">
+<link rel="stylesheet" href="assets/styles.css?v=20">
 %s
 </head>
 <body>
@@ -406,21 +407,48 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=19"></script>
-<script src="assets/site.js?v=19"></script>
+<script src="assets/config.js?v=20"></script>
+<script src="assets/site.js?v=20"></script>
 </body>
 </html>
-''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)
+''' % (CLEAN_JS if fn == 'index.html' else '', title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn in ('index.html', '404.html') else fn[:-5] + '/'), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)
 
+# Clean addresses: each page lives in its own folder (learn/ instead of learn.html).
+# The old .html files stay as small redirects so existing links keep working.
+SLUGS = [f[:-5] for f, *_ in PAGES if f != 'index.html']
+def clean(h, depth):
+    up = '../' * depth
+    def rep(m):
+        path, sep, frag = m.group(2).partition('#')
+        if path == 'index.html': new = up or './'
+        elif path.endswith('.html') and path[:-5] in SLUGS: new = up + path[:-5] + '/'
+        elif path.startswith('assets/'): new = up + path
+        else: return m.group(0)
+        return '%s="%s%s%s"' % (m.group(1), new, sep, frag)
+    return re.sub(r'\b(href|src)="([^"]*)"', rep, h)
+REDIRECT = '''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Saratoga Premier Heating &amp; Cooling</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="%s%s/">
+<meta http-equiv="refresh" content="0; url=%s/"><script>location.replace('%s/' + location.hash)</script>
+</head><body><a href="%s/">Continue</a></body></html>
+'''
 for fn, title, desc, body, cur in PAGES:
-    open(out + '/' + fn, 'w').write(page(fn, title, desc, body, cur))
+    html = page(fn, title, desc, body, cur)
+    if fn == 'index.html':
+        open(out + '/index.html', 'w').write(clean(html, 0))
+    else:
+        slug = fn[:-5]
+        os.makedirs(out + '/' + slug, exist_ok=True)
+        open(out + '/' + slug + '/index.html', 'w').write(clean(html, 1))
+        open(out + '/' + fn, 'w').write(REDIRECT % (DOMAIN, slug, slug, slug, slug))
 
 open(out + '/404.html', 'w').write(page('404.html', 'Page not found | Saratoga Premier Heating & Cooling', 'This page could not be found.',
     [head_sec('Page not found', 'We couldn&#39;t find that page', 'Try the home page, or call us at %s.' % PHONE)], None)
     )
+open(out + '/404.html', 'w').write(clean(open(out + '/404.html').read(), 0).replace('href="./"', 'href="/heatingandcooling/"'))
 open(out + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % DOMAIN)
 # Live copy is published in the spb repo under heatingandcooling/ (saratogapremierbuilders.com/heatingandcooling/).
-open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (DOMAIN, '' if f == 'index.html' else f) for f, *_ in PAGES) + '</urlset>\n')
+open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (DOMAIN, '' if f == 'index.html' else f[:-5] + '/') for f, *_ in PAGES) + '</urlset>\n')
 open(out + '/README.md', 'w').write('''# Saratoga Premier Heating & Cooling website
 
 Static site, hosted the same way as saratogapremierbuilders.com (GitHub Pages).
