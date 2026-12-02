@@ -39,7 +39,7 @@ css += '''
 footer .wrap.legal{display:block}
 div.act::after{content:none}
 '''
-open(out + '/assets/styles.css', 'w').write(css.replace('"Space Grotesk", "Inter"', '"Montserrat", "Poppins"').replace('--body:"Inter"', '--body:"Poppins"').replace('"Space Grotesk"', '"Montserrat"').replace('"Inter"', '"Poppins"') + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read())
+open(out + '/assets/styles.css', 'w').write(css.replace('"Space Grotesk", "Inter"', '"Montserrat", "Poppins"').replace('--body:"Inter"', '--body:"Poppins"').replace('"Space Grotesk"', '"Montserrat"').replace('"Inter"', '"Poppins"') + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.css')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.css')).read())
 
 # ---------- JS ----------
 js = re.search(r'<script>\n\(function\(\)\{\n(.*?)\}\)\(\);\n</script>', s, re.S).group(1)
@@ -90,7 +90,7 @@ site_js = '''/* Saratoga Premier Heating & Cooling */
   if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; $('payBtn').href = window.SP_CONFIG.paymentUrl; var pn = $('payNotice'); if (pn) pn.hidden = true; }
 })();
 '''
-open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read())
+open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.js')).read())
 open(out + '/assets/config.js', 'w').write('''/* Fill these in to switch on online booking and payments. */
 window.SP_CONFIG = {
   calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
@@ -111,7 +111,7 @@ for x in re.findall(r'(  <section .*?\n  </section>)', s, re.S):
 
 LINKS = [('#top', 'index.html'), ('#geothermal', 'geothermal.html'), ('#how', 'geothermal.html#how'),
          ('#savings', 'geothermal.html#savings'), ('#services', 'services.html'), ('#plans', 'care-plans.html'),
-         ('#customers', 'care-plans.html#customers'), ('#areas', 'contact.html'), ('#book', 'book.html'), ('#pay', 'pay.html')]
+         ('#customers', 'care-plans.html'), ('#areas', 'contact.html'), ('#book', 'book.html'), ('#pay', 'pay.html')]
 def relink(h):
     for a, b in LINKS:
         h = h.replace('href="%s"' % a, 'href="%s"' % b)
@@ -219,7 +219,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=8"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=9"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -233,7 +233,7 @@ PAGES = [
    [home_main], None),
   ('geothermal.html', 'Geothermal Heat Pumps in Saratoga County NY | Saratoga Premier',
    'How geothermal heating and cooling works, what it could save you, New York incentives, and our installation process. Free assessments in Saratoga County.',
-   [hero.replace('<h1 ', '<h1 ').replace('id="top"', 'id="geothermal"'), sec['how'], sec['savings'], sec['process'], faq, cta], 'geothermal.html'),
+   [hero.replace('id="top"', 'id="geothermal"').replace('Heat and cool your home with <em>the earth beneath it.</em>', 'Geothermal heating and cooling <em>for Saratoga County homes.</em>').replace('<p class="eyebrow">Geothermal specialists · Saratoga County</p>', '<p class="eyebrow">Geothermal heat pumps</p>').replace('<a href="#customers">Book maintenance or pay a bill</a>', '<a href="book.html">Book maintenance</a> or <a href="pay.html">pay a bill</a>'), sec['how'], sec['savings'], sec['process'], faq, cta], 'geothermal.html'),
   ('services.html', 'Geothermal & HVAC Services | Saratoga Premier Heating & Cooling',
    'Geothermal systems, heating, cooling, maintenance and energy-efficient upgrades in Saratoga County and the New York Capital Region.',
    [head_sec('Services', 'Geothermal and HVAC services', 'Installation, repairs, maintenance and upgrades, with geothermal as our specialty.'),
@@ -241,7 +241,7 @@ PAGES = [
     cta], 'services.html'),
   ('care-plans.html', 'Premier Care Maintenance Plans | Saratoga Premier Heating & Cooling',
    'Yearly geothermal and HVAC maintenance plans with tune-ups, priority scheduling and repair discounts. From $15 a month.',
-   [sec['plans'].replace('style="padding-top:0"', ''), cta], 'care-plans.html'),
+   [sec['plans'].replace('style="padding-top:0"', '').replace('<h2 style="margin-top:12px">Premier Care plans</h2>', '<h1 style="margin-top:12px">Premier Care plans</h1>'), cta], 'care-plans.html'),
   ('book.html', 'Book Service Online | Saratoga Premier Heating & Cooling',
    'Book a free geothermal assessment, a tune-up or a repair visit online.', [book_main], 'book.html'),
   ('pay.html', 'Pay My Bill | Saratoga Premier Heating & Cooling',
@@ -277,9 +277,10 @@ def highlight(h):
 
 def page(fn, title, desc, body, cur):
     nav = '\n      '.join('<a%s href="%s"%s>%s</a>' % (' class="geo"' if h == 'geothermal.html' else '', h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
+    mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=8">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=9">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
@@ -302,7 +303,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=8">
+<link rel="stylesheet" href="assets/styles.css?v=9">
 %s
 </head>
 <body>
@@ -318,8 +319,12 @@ def page(fn, title, desc, body, cur):
     <div class="top-cta">
       <a class="phone" href="tel:%s" style="text-decoration:none">%s</a>
       <a class="btn btn-heat" href="book.html">Book service</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    %s
+  </nav>
 </header>
 
 <main>
@@ -343,11 +348,11 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=8"></script>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/config.js?v=9"></script>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>
-''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)
+''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)
 
 for fn, title, desc, body, cur in PAGES:
     open(out + '/' + fn, 'w').write(page(fn, title, desc, body, cur))

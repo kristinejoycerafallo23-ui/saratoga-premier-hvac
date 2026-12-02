@@ -43,11 +43,10 @@
       <rect x="12" y="494" width="110" height="22" rx="2" fill="#fff" stroke="#c8901a"/><circle cx="24" cy="505" r="3.5" fill="#e8b321"/><text class="dim" x="32" y="509" style="font-size:10px">200 FT · 50°F</text></g>
       <!-- basement + heat pump -->
       <rect x="236" y="262" width="168" height="58" class="ink fillw" stroke-dasharray="5 4"/>
-      <text class="dim" x="242" y="300" opacity=".6" style="letter-spacing:0">BASEMENT</text>
+      <text class="dim" x="241" y="316" opacity=".6" style="letter-spacing:0;font-size:6.5px">BASEMENT</text>
       <g id="hp" filter="url(#sh)"><rect class="box ink" x="282" y="268" width="76" height="42" rx="2" fill="#fff"/>
         <path class="ink thin" d="M286 274H300M286 279H300M286 284H300M286 289H300M286 294H300M286 299H300M286 304H300"/>
         <circle class="ink thin" cx="343" cy="289" r="8" fill="#f3ecdf"/><path class="ink thin" d="M339 289H347M343 285V293"/>
-        <text class="dim" x="331" y="306" style="font-size:6px">COMP</text>
         <g transform="translate(320 289)"><g id="gear"><circle r="9" class="ink thin" fill="#fff"/><path class="ink thin" d="M0 -13V-9M0 9V13M-13 0H-9M9 0H13M-9 -9L-6.5 -6.5M6.5 6.5L9 9M9 -9L6.5 -6.5M-6.5 6.5L-9 9"/><circle r="3" fill="#032b4a"/></g></g></g>
       <!-- loop -->
       <path d="M306 308V540Q306 556 320 556Q334 556 334 540V308" fill="none" stroke="#e3d6bc" stroke-width="12" stroke-linecap="round"/>
