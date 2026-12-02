@@ -93,7 +93,7 @@ site_js = '''/* Saratoga Premier Heating & Cooling */
 open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.js')).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn.js')).read())
 open(out + '/assets/config.js', 'w').write('''/* Fill these in to switch on online booking and payments. */
 window.SP_CONFIG = {
-  calendlyUrl: "",   // e.g. the scheduling link from your Calendly account
+  calendlyUrl: "https://calendly.com/saratogapremierbuilders-sales/book-a-service-visit",
   paymentUrl: ""     // the secure payment page link from your payment provider
 };
 ''')
