@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview C · Scroll story</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="base.css?v=1">
+<style>
+.hdr{color:var(--navy)}.hdr.solid{background:rgba(245,242,236,.94);backdrop-filter:blur(10px)}
+.intro{padding:160px 0 80px;text-align:center}
+.intro h1{font-size:clamp(2.2rem,5vw,4rem);max-width:16ch;margin:18px auto 0}
+.intro h1 em{font-style:normal;color:var(--bronze)}
+.intro p{max-width:50ch;margin:20px auto 0;color:var(--muted)}
+.intro .hint{margin-top:44px;font:500 .78rem "JetBrains Mono";letter-spacing:.14em;color:var(--bronze);display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.intro .hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--bronze),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.story{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
+.stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;order:2}
+.stage svg{width:100%;height:auto;max-height:86svh;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(2,29,48,.6)}
+.steps{order:1;padding:20vh 0 30vh}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .6s}
+.step.on{opacity:1}
+.step .k{font:500 .78rem "JetBrains Mono";letter-spacing:.14em;color:var(--bronze)}
+.step h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-top:12px;max-width:14ch}
+.step p{margin-top:14px;color:var(--muted);max-width:38ch}
+/* scene states */
+#sky{transition:fill 1.2s}
+[data-s="5"] #sky{fill:#9cc6e8}
+#sun{opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(40px)}
+[data-s="5"] #sun{opacity:1;transform:none}
+#snowG{transition:opacity 1s}[data-s="5"] #snowG{opacity:0}
+.flake{animation:sf linear infinite}
+@keyframes sf{to{transform:translateY(330px)}}
+#world{transition:transform 1.4s cubic-bezier(.6,.1,.2,1)}
+[data-s="2"] #world,[data-s="3"] #world{transform:translateY(-170px)}
+.lbl{opacity:0;transition:opacity .8s}
+[data-s="1"] .l1,[data-s="2"] .l2,[data-s="3"] .l2,[data-s="4"] .l4,[data-s="5"] .l5,[data-s="5"] .l4{opacity:1}
+#flow{stroke-dasharray:14 18;opacity:0;transition:opacity .8s;animation:fl 1.3s linear infinite}
+[data-s="3"] #flow,[data-s="4"] #flow,[data-s="5"] #flow{opacity:1}
+[data-s="5"] #flow{animation-direction:reverse;stroke:#5aa0dc}
+@keyframes fl{to{stroke-dashoffset:-64}}
+.arr{opacity:0;transition:opacity .8s,transform .8s}
+[data-s="3"] .arr,[data-s="4"] .arr{opacity:1}
+[data-s="5"] .arr{opacity:1;transform:rotate(180deg);transform-box:fill-box;transform-origin:center}
+[data-s="5"] .arr path{fill:#5aa0dc}
+.win{transition:fill 1s}
+[data-s="4"] .win{fill:#e8b321}
+[data-s="5"] .win{fill:#cfe3f3}
+#halo{opacity:0;transition:opacity 1s}[data-s="4"] #halo{opacity:1}
+#layer6{transition:stroke-opacity .8s}[data-s="2"] #layer6{stroke-opacity:1}
+@media(max-width:860px){
+ .story{grid-template-columns:1fr;gap:0}
+ .stage{height:52svh;top:60px;z-index:2;background:var(--cream);order:1;padding:8px 0}
+ .stage svg{max-height:50svh}
+ .steps{order:2;padding:10vh 0 20vh}
+ .step{min-height:60vh}
+}
+.end{padding:100px 0;background:var(--navy);color:#fff}
+.end .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.end h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}.end p{color:#c9d3dc;margin-top:14px;max-width:46ch}
+.end .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border:1px solid rgba(255,255,255,.15);text-decoration:none;transition:background .3s,border-color .3s,padding .3s}
+.links a:hover{background:rgba(232,179,33,.1);border-color:var(--gold);padding-left:30px}
+.links span{color:#9fb0c0;font-size:.85rem}
+@media(max-width:860px){.end .wrap{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="hdr ">
+  <div class="wrap">
+    <a href="#"><img class="logo" src="../assets/logo-horizontal-light.svg" alt="Saratoga Premier Heating &amp; Cooling" width="235" height="30"></a>
+    <nav><a href="../geothermal.html">Geothermal</a><a href="../services.html">Services</a><a href="../care-plans.html">Care plans</a><a href="../contact.html">Contact</a><a href="../pay.html">Pay my bill</a></nav>
+    <a class="btn btn-bronze" href="../book.html">Book service</a>
+  </div>
+</header>
+<main>
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow rv">Geothermal specialists · Saratoga County</p>
+    <h1 class="rv" style="--d:.1s">Heat and cool your home with <em>the earth beneath it.</em></h1>
+    <p class="rv" style="--d:.2s">Scroll to see how a geothermal heat pump keeps a Saratoga home comfortable all year.</p>
+    <div class="rv" style="--d:.3s;margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-bronze" href="../book.html">Get a free geothermal assessment</a><a class="btn btn-ghost" href="../geothermal.html#savings">See what you could save</a></div>
+    <div class="hint">SCROLL</div>
+  </div>
+</section>
+
+<section class="wrap story">
+  <div class="stage">
+    <svg id="scene" data-s="1" viewBox="0 0 600 620" role="img" aria-label="Animated drawing of a home with a geothermal ground loop">
+      <defs><clipPath id="cl"><rect width="600" height="620"/></clipPath>
+        <radialGradient id="hg"><stop offset="0" stop-color="#e8b321" stop-opacity=".5"/><stop offset="1" stop-color="#e8b321" stop-opacity="0"/></radialGradient></defs>
+      <g clip-path="url(#cl)">
+      <rect id="sky" width="600" height="620" fill="#0b2c47"/>
+      <circle id="sun" cx="300" cy="90" r="34" fill="#e8b321"/>
+      <g id="snowG" fill="#fff" opacity=".85"></g>
+      <g id="world">
+        <rect y="330" width="600" height="80" fill="#7a5d3f"/>
+        <rect y="410" width="600" height="150" fill="#5a4532"/>
+        <rect y="560" width="600" height="230" fill="#3a2d23"/>
+        <path d="M0 330 Q150 322 300 330 T600 328 V338 H0Z" fill="#f5f2ec"/>
+        <line id="layer6" x1="0" y1="392" x2="600" y2="392" stroke="#e8b321" stroke-opacity=".3" stroke-dasharray="6 6"/>
+        <circle id="halo" cx="300" cy="280" r="130" fill="url(#hg)"/>
+        <path d="M220 330 V262 L300 205 L380 262 V330Z" fill="#032b4a" stroke="#f5f2ec" stroke-width="2.5"/>
+        <rect class="win" x="240" y="272" width="26" height="22" fill="#5a6b7a"/>
+        <rect class="win" x="334" y="272" width="26" height="22" fill="#5a6b7a"/>
+        <rect x="288" y="290" width="24" height="40" fill="#01121f"/>
+        <path d="M290 330 V740 Q290 760 310 760 Q330 760 330 740 V330" fill="none" stroke="#e8b321" stroke-opacity=".2" stroke-width="14"/>
+        <path id="flow" d="M290 330 V740 Q290 760 310 760 Q330 760 330 740 V330" fill="none" stroke="#e8b321" stroke-width="3"/>
+        <g class="arr" fill="#e8b321"><path d="M250 520 l10 -16 l10 16z"/><path d="M350 600 l10 -16 l10 16z"/><path d="M250 680 l10 -16 l10 16z"/></g>
+        <g font-family="JetBrains Mono, monospace" letter-spacing="1.5">
+          <text class="lbl l2" x="350" y="388" font-size="13" fill="#f5f2ec">6 FT · 50°F</text>
+          <text class="lbl l2" x="350" y="560" font-size="13" fill="#f5f2ec">200 FT · 50°F</text>
+        </g>
+      </g>
+      <g font-family="JetBrains Mono, monospace" letter-spacing="1.5">
+        <g class="lbl l1"><text x="420" y="70" font-size="12" fill="#9fb0c0">OUTDOOR AIR</text><text x="420" y="104" font-size="32" fill="#fff">−8°F</text></g>
+        <g class="lbl l4"><text x="40" y="70" font-size="12" fill="#cbb89c">INSIDE</text><text x="40" y="104" font-size="32" fill="#e8b321" id="tin">70°F</text></g>
+        <g class="lbl l5"><text x="420" y="70" font-size="12" fill="#032b4a">OUTDOOR AIR</text><text x="420" y="104" font-size="32" fill="#032b4a">91°F</text></g>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="1"><span class="k">01 · JANUARY</span><h2>It's −8°F outside.</h2><p>A January cold snap in Saratoga. Your home still needs heat.</p></div>
+    <div class="step" data-step="2"><span class="k">02 · UNDERGROUND</span><h2>Six feet down, it's 50°F.</h2><p>Below the frost line the ground stays near 50°F all year, no matter the air temperature.</p></div>
+    <div class="step" data-step="3"><span class="k">03 · COLLECT</span><h2>The loop collects that heat.</h2><p>Water circulates through a sealed loop of pipe buried in your yard and picks up heat even on the coldest night.</p></div>
+    <div class="step" data-step="4"><span class="k">04 · CONCENTRATE</span><h2>Your home stays 70°F.</h2><p>The heat pump in your basement raises that warmth to a comfortable 70°F. Every unit of electricity it uses moves three to five units of heat.</p></div>
+    <div class="step" data-step="5"><span class="k">05 · JULY</span><h2>In summer, it runs in reverse.</h2><p>The system moves heat out of your home and into the cool ground. One system, all year.</p></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow" style="color:var(--gold)">Get started</p><h2 style="margin-top:12px">Book a free geothermal assessment</h2><p>We visit your home, look at your current heating costs and your yard, and give you a written estimate with available incentives.</p><div class="acts"><a class="btn btn-gold" href="../book.html">Book online</a><a class="btn btn-ghost" href="tel:+15186333308">Call 518-633-3308</a></div></div>
+    <div class="links rv" style="--d:.15s">
+      <a href="../services.html">Services <span>Geothermal, heating, cooling, maintenance →</span></a>
+      <a href="../care-plans.html">Care plans <span>From $15 a month →</span></a>
+      <a href="../pay.html">Already a customer? <span>Pay an invoice →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="../assets/logo-horizontal-dark.svg" alt="Saratoga Premier Heating &amp; Cooling" width="250" height="32" style="height:32px;width:auto">
+    <div><a href="tel:+15186333308">518-633-3308</a><br><a href="mailto:sales@saratogapremierbuilders.com">sales@saratogapremierbuilders.com</a><br>3031 State Route 40, Greenwich, NY 12834</div>
+    <small>© 2026 Saratoga Premier Heating and Cooling. A sister company of Saratoga Premier Builders.</small>
+  </div>
+</footer>
+<nav class="pv" aria-label="Design previews"><a href="a-underground.html">A · Underground</a><a href="b-editorial.html">B · Bold blocks</a><a href="c-story.html" aria-current="page">C · Scroll story</a></nav>
+<script src="base.js?v=1"></script>
+<script>
+(function(){
+  var sc=document.getElementById('scene'),g=document.getElementById('snowG'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<45;i++){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',(Math.random()*600).toFixed(0));c.setAttribute('cy',(Math.random()*330-330).toFixed(0));c.setAttribute('r',(1+Math.random()*2).toFixed(1));c.setAttribute('class','flake');c.style.animationDuration=(5+Math.random()*6).toFixed(1)+'s';c.style.animationDelay='-'+(Math.random()*10).toFixed(1)+'s';g.appendChild(c);}
+  var steps=document.querySelectorAll('.step');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.remove('on')});e.target.classList.add('on');sc.setAttribute('data-s',e.target.dataset.step);document.getElementById('tin').textContent=e.target.dataset.step==='5'?'72°F':'70°F';}})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
+})();
+
+</script>
+</body>
+</html>

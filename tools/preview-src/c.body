@@ -1,0 +1,67 @@
+<main>
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow rv">Geothermal specialists · Saratoga County</p>
+    <h1 class="rv" style="--d:.1s">Heat and cool your home with <em>the earth beneath it.</em></h1>
+    <p class="rv" style="--d:.2s">Scroll to see how a geothermal heat pump keeps a Saratoga home comfortable all year.</p>
+    <div class="rv" style="--d:.3s;margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-bronze" href="../book.html">Get a free geothermal assessment</a><a class="btn btn-ghost" href="../geothermal.html#savings">See what you could save</a></div>
+    <div class="hint">SCROLL</div>
+  </div>
+</section>
+
+<section class="wrap story">
+  <div class="stage">
+    <svg id="scene" data-s="1" viewBox="0 0 600 620" role="img" aria-label="Animated drawing of a home with a geothermal ground loop">
+      <defs><clipPath id="cl"><rect width="600" height="620"/></clipPath>
+        <radialGradient id="hg"><stop offset="0" stop-color="#e8b321" stop-opacity=".5"/><stop offset="1" stop-color="#e8b321" stop-opacity="0"/></radialGradient></defs>
+      <g clip-path="url(#cl)">
+      <rect id="sky" width="600" height="620" fill="#0b2c47"/>
+      <circle id="sun" cx="300" cy="90" r="34" fill="#e8b321"/>
+      <g id="snowG" fill="#fff" opacity=".85"></g>
+      <g id="world">
+        <rect y="330" width="600" height="80" fill="#7a5d3f"/>
+        <rect y="410" width="600" height="150" fill="#5a4532"/>
+        <rect y="560" width="600" height="230" fill="#3a2d23"/>
+        <path d="M0 330 Q150 322 300 330 T600 328 V338 H0Z" fill="#f5f2ec"/>
+        <line id="layer6" x1="0" y1="392" x2="600" y2="392" stroke="#e8b321" stroke-opacity=".3" stroke-dasharray="6 6"/>
+        <circle id="halo" cx="300" cy="280" r="130" fill="url(#hg)"/>
+        <path d="M220 330 V262 L300 205 L380 262 V330Z" fill="#032b4a" stroke="#f5f2ec" stroke-width="2.5"/>
+        <rect class="win" x="240" y="272" width="26" height="22" fill="#5a6b7a"/>
+        <rect class="win" x="334" y="272" width="26" height="22" fill="#5a6b7a"/>
+        <rect x="288" y="290" width="24" height="40" fill="#01121f"/>
+        <path d="M290 330 V740 Q290 760 310 760 Q330 760 330 740 V330" fill="none" stroke="#e8b321" stroke-opacity=".2" stroke-width="14"/>
+        <path id="flow" d="M290 330 V740 Q290 760 310 760 Q330 760 330 740 V330" fill="none" stroke="#e8b321" stroke-width="3"/>
+        <g class="arr" fill="#e8b321"><path d="M250 520 l10 -16 l10 16z"/><path d="M350 600 l10 -16 l10 16z"/><path d="M250 680 l10 -16 l10 16z"/></g>
+        <g font-family="JetBrains Mono, monospace" letter-spacing="1.5">
+          <text class="lbl l2" x="350" y="388" font-size="13" fill="#f5f2ec">6 FT · 50°F</text>
+          <text class="lbl l2" x="350" y="560" font-size="13" fill="#f5f2ec">200 FT · 50°F</text>
+        </g>
+      </g>
+      <g font-family="JetBrains Mono, monospace" letter-spacing="1.5">
+        <g class="lbl l1"><text x="420" y="70" font-size="12" fill="#9fb0c0">OUTDOOR AIR</text><text x="420" y="104" font-size="32" fill="#fff">−8°F</text></g>
+        <g class="lbl l4"><text x="40" y="70" font-size="12" fill="#cbb89c">INSIDE</text><text x="40" y="104" font-size="32" fill="#e8b321" id="tin">70°F</text></g>
+        <g class="lbl l5"><text x="420" y="70" font-size="12" fill="#032b4a">OUTDOOR AIR</text><text x="420" y="104" font-size="32" fill="#032b4a">91°F</text></g>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="1"><span class="k">01 · JANUARY</span><h2>It's −8°F outside.</h2><p>A January cold snap in Saratoga. Your home still needs heat.</p></div>
+    <div class="step" data-step="2"><span class="k">02 · UNDERGROUND</span><h2>Six feet down, it's 50°F.</h2><p>Below the frost line the ground stays near 50°F all year, no matter the air temperature.</p></div>
+    <div class="step" data-step="3"><span class="k">03 · COLLECT</span><h2>The loop collects that heat.</h2><p>Water circulates through a sealed loop of pipe buried in your yard and picks up heat even on the coldest night.</p></div>
+    <div class="step" data-step="4"><span class="k">04 · CONCENTRATE</span><h2>Your home stays 70°F.</h2><p>The heat pump in your basement raises that warmth to a comfortable 70°F. Every unit of electricity it uses moves three to five units of heat.</p></div>
+    <div class="step" data-step="5"><span class="k">05 · JULY</span><h2>In summer, it runs in reverse.</h2><p>The system moves heat out of your home and into the cool ground. One system, all year.</p></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow" style="color:var(--gold)">Get started</p><h2 style="margin-top:12px">Book a free geothermal assessment</h2><p>We visit your home, look at your current heating costs and your yard, and give you a written estimate with available incentives.</p><div class="acts"><a class="btn btn-gold" href="../book.html">Book online</a><a class="btn btn-ghost" href="tel:+15186333308">Call 518-633-3308</a></div></div>
+    <div class="links rv" style="--d:.15s">
+      <a href="../services.html">Services <span>Geothermal, heating, cooling, maintenance →</span></a>
+      <a href="../care-plans.html">Care plans <span>From $15 a month →</span></a>
+      <a href="../pay.html">Already a customer? <span>Pay an invoice →</span></a>
+    </div>
+  </div>
+</section>
+</main>
