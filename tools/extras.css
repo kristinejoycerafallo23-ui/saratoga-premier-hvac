@@ -110,3 +110,4 @@
 @media (max-width:600px){.sv{grid-template-columns:1fr}.sv-geo{grid-column:auto}.sv-geo img{width:86%}}
 @media (prefers-reduced-motion: reduce){.sv-card *{animation:none!important}.sv-maint .list .tk{stroke-dashoffset:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
+.wx-sun .disc,.wx-sun .rays,.wx-sun .flare{display:none}
