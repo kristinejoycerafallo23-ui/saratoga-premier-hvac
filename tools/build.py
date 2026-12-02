@@ -87,7 +87,7 @@ site_js = '''/* Saratoga Premier Heating & Cooling */
     }
   }
   var payBox = $('payReady');
-  if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; var pn = $('payNotice'); if (pn) pn.hidden = true; }
+  if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; $('payBtn').href = window.SP_CONFIG.paymentUrl; var pn = $('payNotice'); if (pn) pn.hidden = true; }
 })();
 '''
 open(out + '/assets/site.js', 'w').write(site_js + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.js')).read())
@@ -158,17 +158,23 @@ book_main = head_sec('Book service', 'Book an appointment', 'Pick a time that wo
     </div>
   </section>''' % (TEL, PHONE, EMAIL, EMAIL, book_types)
 
-pay_form = re.search(r'(<form class="panel pay" id="pay" novalidate>.*?</form>)', sec['book'], re.S).group(1)
-pay_form = pay_form.replace('<p style="font-weight:700;font-size:1.15rem">Pay my bill</p>\n', '')
-pay_form = re.sub(r'<p class="status" id="payStatus".*?</p>\n', '', pay_form, flags=re.S)
-pay_form = pay_form.replace('<form class="panel pay" id="pay" novalidate>', '<form class="panel pay" id="pay" novalidate>\n          <p class="notice" id="payNotice">Online payments open soon. To pay an invoice now, call <a href="tel:%s"><b>%s</b></a>.</p>\n          <div id="payReady" class="stack" hidden>' % (TEL, PHONE))
-pay_form = pay_form.replace('</form>', '</div>\n        </form>')
-pay_main = head_sec('Pay my bill', 'Pay an invoice', 'Pay by card or bank transfer through our secure payment provider.') + '''
+pay_main = head_sec('Pay my bill', 'Pay an invoice', 'Pay online by card or bank account, or by wire transfer.') + '''
   <section class="section" style="padding-top:28px">
-    <div class="wrap" style="max-width:640px">
-        %s
+    <div class="wrap stack" style="max-width:640px;gap:18px">
+      <div class="panel pay stack" id="payOnline">
+        <p class="eyebrow">Card or bank account</p>
+        <p class="notice" id="payNotice">Online payments open soon. To pay an invoice now, call <a href="tel:%s"><b>%s</b></a>.</p>
+        <div id="payReady" class="stack" hidden>
+          <p class="muted">Enter your invoice number and amount on the next page. Payments are processed securely by Stripe.</p>
+          <a class="btn btn-heat" id="payBtn" href="#" rel="noopener">Pay online</a>
+        </div>
+      </div>
+      <div class="panel pay stack">
+        <p class="eyebrow">Wire transfer</p>
+        <p class="muted">For wire instructions, call <a href="tel:%s"><b>%s</b></a> or email <a href="mailto:%s">%s</a>. Always confirm wire details by phone before sending. We never change our bank details by email.</p>
+      </div>
     </div>
-  </section>''' % pay_form
+  </section>''' % (TEL, PHONE, TEL, PHONE, EMAIL, EMAIL)
 
 contact_main = head_sec('Contact', 'Contact Saratoga Premier Heating &amp; Cooling', 'Geothermal and HVAC service for Saratoga County and the New York Capital Region.') + '''
   <section class="section" style="padding-top:12px">
@@ -257,7 +263,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=5">
 %s
 </head>
 <body>
@@ -298,8 +304,8 @@ def page(fn, title, desc, body, cur):
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=4"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/config.js?v=5"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
 ''' % (title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn == 'index.html' else fn), lds, nav, TEL, PHONE, main, TEL, PHONE, EMAIL, EMAIL, TEL)

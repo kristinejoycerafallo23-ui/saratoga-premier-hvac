@@ -257,6 +257,8 @@ footer a:hover{color:var(--band-ink)}
 footer .wrap.legal{display:block}
 div.act::after{content:none}
 
+[hidden]{display:none!important}
+.page-head::before{content:none!important}
 /* ---------- Motion layer (respects prefers-reduced-motion) ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--copper),#e8b321);z-index:100;pointer-events:none}
 header.top{transition:box-shadow .3s ease,background-color .3s ease}

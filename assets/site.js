@@ -64,7 +64,7 @@
     }
   }
   var payBox = $('payReady');
-  if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; var pn = $('payNotice'); if (pn) pn.hidden = true; }
+  if (payBox && (window.SP_CONFIG || {}).paymentUrl) { payBox.hidden = false; $('payBtn').href = window.SP_CONFIG.paymentUrl; var pn = $('payNotice'); if (pn) pn.hidden = true; }
 })();
 
 /* Motion layer: reveals, headline, parallax, counters, scroll progress. Skipped for reduced motion. */
