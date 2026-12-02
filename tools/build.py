@@ -188,7 +188,7 @@ contact_main = head_sec('Contact', 'Contact Saratoga Premier Heating &amp; Cooli
   </section>''' % (TEL, PHONE, EMAIL, EMAIL)
 
 # Home page: short teasers only; full content lives on each menu page.
-explore = '''  <section class="section" id="explore">
+explore = '''  <section class="section" id="explore" style="padding-top:0">
     <div class="wrap">
       <div class="svc" style="margin-top:0">
         <a class="card rise" href="geothermal.html"><h3>Geothermal</h3><p>How it works, what it could save you, and our installation process.</p><span class="more">Learn more →</span></a>
