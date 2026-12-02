@@ -274,7 +274,7 @@ def hs_sel(t):
     return t
 hb = open(SRC + '/c.body').read()
 hb = hb.split('<main>', 1)[1].rsplit('</main>', 1)[0].replace('href="../', 'href="')
-home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=25"></script>'
+home_main = '<div class="hs">\n' + hs_html(hb) + '\n</div>\n<script src="assets/home.js?v=26"></script>'
 hc = '\n'.join(l for l in open(SRC + '/c.css').read().split('\n') if not l.startswith(('.hdr', 'body{')))
 hc = hs_sel(hc).replace('padding-top:68px}', 'padding-top:0}').replace('top:68px;height:calc(100svh - 68px)', 'top:72px;height:calc(100svh - 72px)').replace('order:1;top:60px;', 'order:1;top:72px;')
 HS_HEAD = (".hs{--navy:#032b4a;--deep:#021d30;--bronze:#8b6f47;--gold:#e8b321;--cream:#f5f2ec;--sand:#e3ddd1;--muted:#5d6670}\n"
@@ -339,7 +339,7 @@ def page(fn, title, desc, body, cur):
     mnav = '\n    '.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in [('index.html', 'Home')] + NAV + [('book.html', 'Book service')]) + '\n    <a class="mnav-tel" href="tel:%s">Call %s</a>' % (TEL, PHONE)
     lds = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
     if fn == 'index.html':
-        lds += '\n<link rel="stylesheet" href="assets/home.css?v=25">'
+        lds += '\n<link rel="stylesheet" href="assets/home.css?v=26">'
     if '<details>' in ''.join(body):
         lds += '\n<script type="application/ld+json">%s</script>' % json.dumps(faq_ld)
     main = highlight(relink('\n\n'.join(body)))
@@ -362,7 +362,7 @@ def page(fn, title, desc, body, cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=25">
+<link rel="stylesheet" href="assets/styles.css?v=26">
 %s
 </head>
 <body>
@@ -400,15 +400,15 @@ def page(fn, title, desc, body, cur):
     <div><h4>Geothermal</h4><ul><li><a href="geothermal.html#how">How it works</a></li><li><a href="geothermal.html#savings">Savings &amp; incentives</a></li><li><a href="book.html">Free assessment</a></li><li><a href="geothermal.html#areas">FAQ</a></li></ul></div>
     <div><h4>Customers</h4><ul><li><a href="book.html">Book service</a></li><li><a href="pay.html">Pay my bill</a></li><li><a href="care-plans.html">Premier Care plans</a></li><li><a href="services.html">Services</a></li><li><a href="learn.html">Why maintenance matters</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
-  <div class="wrap legal">&copy; 2026 Saratoga Premier Heating and Cooling. A sister company of <a href="https://saratogapremierbuilders.com/">Saratoga Premier Builders</a>.</div>
+  <div class="wrap legal">&copy; 2026 Saratoga Premier Heating and Cooling. A sister company of <a class="spb-link" href="https://saratogapremierbuilders.com/">Saratoga Premier Builders</a>.</div>
 </footer>
 
 <div class="mbar">
   <a class="btn btn-line" href="tel:%s" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=25"></script>
-<script src="assets/site.js?v=25"></script>
+<script src="assets/config.js?v=26"></script>
+<script src="assets/site.js?v=26"></script>
 </body>
 </html>
 ''' % (CLEAN_JS if fn == 'index.html' else '', title.replace('&', '&amp;'), desc.replace('&', '&amp;'), title.replace('&', '&amp;'), desc.replace('&', '&amp;'), DOMAIN, DOMAIN + ('' if fn in ('index.html', '404.html') else fn[:-5] + '/'), lds, nav, TEL, PHONE, mnav, main, TEL, PHONE, EMAIL, EMAIL, TEL)

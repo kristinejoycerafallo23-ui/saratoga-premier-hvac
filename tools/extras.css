@@ -120,3 +120,7 @@
 .btn-heat{background:#ffb81c;color:#032b4a;font-weight:600;box-shadow:0 10px 24px -12px rgba(255,160,0,.85)}
 .btn-heat:hover{background:#ffc94a;color:#032b4a;box-shadow:0 14px 30px -12px rgba(255,160,0,.95)}
 .btn-heat:focus-visible{outline:3px solid #032b4a;outline-offset:2px}
+
+/* Footer: link to Saratoga Premier Builders */
+.legal a.spb-link{color:#ffb81c;font-weight:600;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.legal a.spb-link:hover,.legal a.spb-link:focus-visible{color:#ffcf4d;border-bottom-color:currentColor}
